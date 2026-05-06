@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CONBIZ 勞基法大富翁｜手機版</title>
+<style>
+:root {
+  --ink:#10233d;
+  --muted:#64748b;
+  --navy:#123c68;
+  --navy2:#0b2545;
+  --gold:#f4b63f;
+  --blue:#2d78ff;
+  --green:#16a34a;
+  --red:#e11d48;
+  --paper:#ffffff;
+  --soft:#f5f8ff;
+  --line:rgba(16,35,61,.12);
+  --shadow:0 18px 45px rgba(15,23,42,.16);
+  --radius:24px;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; min-height:100%; }
+body {
+  font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(45,120,255,.22), transparent 30%),
+    radial-gradient(circle at 88% 95%, rgba(244,182,63,.28), transparent 34%),
+    linear-gradient(135deg,#eaf3ff,#fff8ec);
+}
+button, input, select { font-family:inherit; }
+button { border:0; cursor:pointer; }
+.app {
+  width:min(100vw, 480px);
+  min-height:100svh;
+  margin:0 auto;
+  background:rgba(255,255,255,.58);
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.7), 0 28px 80px rgba(15,23,42,.16);
+  position:relative;
+  overflow:hidden;
+}
+.screen {
+  min-height:100svh;
+  padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  display:none;
+}
+.screen.active { display:flex; flex-direction:column; }
+.entry {
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(180deg, rgba(18,60,104,.04), transparent),
+    radial-gradient(circle at 50% 34%, rgba(244,182,63,.24), transparent 32%);
+}
+.logoMark {
+  width:92px; height:92px; margin:0 auto 18px;
+  border-radius:30px;
+  display:grid; place-items:center;
+  font-size:44px;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  box-shadow:0 20px 46px rgba(45,120,255,.26);
+}
+.kicker {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:8px 14px;
+  border:1px solid rgba(18,60,104,.14);
+  border-radius:999px;
+  font-size:13px;
+  color:#123c68;
+  background:rgba(255,255,255,.72);
+  font-weight:800;
+}
+h1 { margin:16px 0 8px; font-size:34px; line-height:1.08; letter-spacing:-.02em; }
+.subtitle { margin:0 auto; max-width:320px; color:var(--muted); line-height:1.6; font-size:15px; }
+.entryVersion { margin:8px 0 20px; color:#123c68; font-weight:900; font-size:15px; }
+.primaryBtn, .secondaryBtn, .dangerBtn {
+  width:100%;
+  min-height:52px;
+  border-radius:18px;
+  font-size:17px;
+  font-weight:900;
+  margin-top:14px;
+}
+.primaryBtn {
+  color:white;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  box-shadow:0 16px 32px rgba(45,120,255,.24);
+}
+.secondaryBtn { color:#123c68; background:#fff; border:1px solid var(--line); }
+.dangerBtn { color:#fff; background:linear-gradient(135deg,#be123c,#fb7185); }
+.header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin-bottom:14px;
+}
+.headerTitle { font-size:20px; font-weight:950; letter-spacing:-.01em; }
+.iconBtn {
+  width:42px; height:42px; border-radius:14px;
+  background:#fff; color:#123c68;
+  border:1px solid var(--line);
+  font-weight:900;
+}
+.panel {
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(16,35,61,.10);
+  border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(15,23,42,.08);
+  padding:16px;
+}
+.rules {
+  display:grid;
+  gap:10px;
+  color:#334155;
+  font-size:14px;
+  line-height:1.55;
+}
+.ruleItem {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px 12px;
+  background:#f8fbff;
+  border-radius:16px;
+  border:1px solid rgba(16,35,61,.07);
+}
+.ruleItem b { color:#123c68; }
+.settingRows { display:grid; gap:10px; margin-top:12px; }
+.settingRow {
+  display:grid;
+  gap:8px;
+  padding:12px;
+  border-radius:18px;
+  background:#f8fbff;
+  border:1px solid rgba(16,35,61,.07);
+}
+.settingRow label, .teamCountLabel { font-size:13px; font-weight:950; color:#123c68; }
+.segmentGroup { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.segmentGroup.two { grid-template-columns:repeat(2,1fr); }
+.segmentGroup input { display:none; }
+.segmentGroup span {
+  display:grid; place-items:center;
+  min-height:44px;
+  border-radius:15px;
+  background:#fff;
+  color:#334155;
+  border:1px solid var(--line);
+  font-weight:900;
+  font-size:14px;
+}
+.segmentGroup input:checked + span {
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 12px 22px rgba(45,120,255,.18);
+}
+.teamSetup { display:grid; gap:10px; margin-top:14px; }
+.teamInput {
+  display:grid;
+  grid-template-columns:72px 1fr;
+  align-items:center;
+  gap:10px;
+}
+.teamInput label { font-size:13px; font-weight:900; color:#123c68; }
+.teamInput.hiddenTeam { display:none; }
+.teamInput input {
+  height:46px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  padding:0 14px;
+  font-weight:800;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+}
+.setupScroll { overflow:auto; padding-bottom:8px; }
+.game {
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+  gap:10px;
+  background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+}
+.statusBar {
+  flex:0 0 auto;
+  background:linear-gradient(135deg,#0b2545,#123c68);
+  color:white;
+  border-radius:24px;
+  padding:14px;
+  box-shadow:0 16px 34px rgba(18,60,104,.24);
+}
+.statusTop {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:10px;
+}
+.statusTitle { font-weight:950; font-size:16px; }
+.resetSmall {
+  min-width:72px;
+  height:36px;
+  border-radius:14px;
+  color:white;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.18);
+  font-weight:900;
+}
+.statusGrid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr .85fr;
+  gap:8px;
+}
+.statusPill {
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;
+  padding:10px;
+  min-height:58px;
+}
+.statusLabel { font-size:11px; color:rgba(255,255,255,.72); font-weight:800; }
+.statusValue { margin-top:3px; font-weight:950; font-size:16px; line-height:1.1; }
+.mainArea {
+  flex:1 1 auto;
+  overflow:auto;
+  padding:4px 0 6px;
+}
+.sectionLabel {
+  display:flex; align-items:end; justify-content:space-between;
+  margin:6px 3px 10px;
+}
+.sectionLabel strong { font-size:17px; }
+.sectionLabel span { font-size:12px; color:var(--muted); font-weight:800; }
+.categoryGrid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.randomDrawPanel {
+  display:none;
+  min-height:300px;
+  align-items:center;
+  justify-content:center;
+  padding:22px 4px;
+}
+.randomDrawPanel.active { display:flex; }
+.randomCard {
+  width:100%;
+  border-radius:30px;
+  padding:24px 18px;
+  background:linear-gradient(160deg,#ffffff,#eef6ff);
+  border:1px solid rgba(16,35,61,.10);
+  box-shadow:0 18px 36px rgba(15,23,42,.10);
+  text-align:center;
+}
+.randomIcon { font-size:54px; margin-bottom:10px; }
+.randomTitle { font-size:22px; font-weight:950; color:#123c68; }
+.randomHint { margin-top:8px; color:var(--muted); font-size:14px; line-height:1.55; font-weight:800; }
+.randomDrawBtn {
+  width:100%;
+  min-height:68px;
+  margin-top:18px;
+  border-radius:22px;
+  color:#fff;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  box-shadow:0 16px 32px rgba(45,120,255,.25);
+  font-size:18px;
+  font-weight:950;
+}
+.categoryCard {
+  position:relative;
+  display:grid;
+  grid-template-columns:54px 1fr auto;
+  align-items:center;
+  gap:12px;
+  min-height:86px;
+  padding:14px;
+  border-radius:24px;
+  border:1px solid rgba(16,35,61,.09);
+  background:#fff;
+  box-shadow:0 12px 24px rgba(15,23,42,.07);
+  overflow:hidden;
+}
+.categoryCard::after {
+  content:"";
+  position:absolute; inset:auto -20px -30px auto;
+  width:110px; height:110px; border-radius:999px;
+  background:var(--tint);
+  opacity:.36;
+}
+.catIcon {
+  width:54px; height:54px; border-radius:19px;
+  display:grid; place-items:center;
+  font-size:28px;
+  background:var(--tint);
+}
+.catTitle { font-weight:950; font-size:17px; margin-bottom:3px; }
+.catMeta { color:var(--muted); font-size:12px; font-weight:800; }
+.catArrow {
+  width:40px; height:40px; border-radius:16px;
+  display:grid; place-items:center;
+  background:#f8fafc;
+  color:#123c68;
+  font-weight:950;
+  z-index:1;
+}
+.teamDock {
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:repeat(var(--team-count, 3),1fr);
+  gap:8px;
+}
+.teamCard {
+  padding:10px 8px;
+  min-height:96px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(16,35,61,.10);
+  border-radius:20px;
+  box-shadow:0 8px 18px rgba(15,23,42,.06);
+}
+.teamCard.active {
+  border:2px solid var(--gold);
+  box-shadow:0 12px 24px rgba(244,182,63,.22);
+}
+.teamName {
+  font-size:13px; font-weight:950; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.teamMoney { margin-top:6px; font-size:14px; font-weight:950; color:#123c68; }
+.teamSub { margin-top:5px; color:var(--muted); font-size:11px; line-height:1.45; font-weight:800; }
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(2,6,23,.46);
+  padding:14px;
+}
+.modal.active { display:flex; }
+.sheet {
+  width:min(100%, 456px);
+  max-height:calc(100svh - 28px);
+  overflow:auto;
+  border-radius:30px;
+  background:#fff;
+  box-shadow:0 28px 70px rgba(2,6,23,.34);
+  padding:16px;
+  animation:rise .18s ease-out;
+}
+@keyframes rise {
+  from { transform:translateY(18px); opacity:.7; }
+  to { transform:translateY(0); opacity:1; }
+}
+.qHead {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.qMeta {
+  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;
+}
+.badge {
+  display:inline-flex; align-items:center;
+  height:26px; padding:0 10px; border-radius:999px;
+  font-size:12px; font-weight:950;
+  background:#eef6ff; color:#123c68;
+}
+.timer {
+  min-width:64px; height:48px;
+  border-radius:18px;
+  display:grid; place-items:center;
+  color:white;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  font-weight:950;
+  font-size:20px;
+}
+.timer.warning { background:linear-gradient(135deg,#be123c,#fb7185); }
+.questionText {
+  margin:14px 0 12px;
+  font-size:18px;
+  line-height:1.48;
+  font-weight:950;
+  letter-spacing:-.01em;
+}
+.optionList { display:grid; gap:9px; }
+.optionBtn {
+  width:100%;
+  text-align:left;
+  min-height:56px;
+  padding:12px 14px;
+  border-radius:18px;
+  background:#f8fafc;
+  border:1px solid rgba(16,35,61,.10);
+  color:var(--ink);
+  font-size:15px;
+  font-weight:850;
+  line-height:1.35;
+}
+.optionBtn .letter {
+  display:inline-flex;
+  width:28px; height:28px;
+  border-radius:10px;
+  align-items:center; justify-content:center;
+  margin-right:8px;
+  background:#eaf3ff;
+  color:#123c68;
+  font-weight:950;
+}
+.optionBtn.eliminated {
+  opacity:.38;
+  text-decoration:line-through;
+  background:#f1f5f9;
+}
+.optionBtn.correct {
+  border-color:rgba(22,163,74,.55);
+  background:#ecfdf3;
+}
+.optionBtn.wrong {
+  border-color:rgba(225,29,72,.48);
+  background:#fff1f2;
+}
+.qActions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.smallAction {
+  min-height:48px;
+  border-radius:17px;
+  background:#fff7db;
+  color:#8a5a00;
+  font-weight:950;
+  border:1px solid rgba(244,182,63,.36);
+}
+.smallAction:disabled { opacity:.42; }
+.revealAction {
+  min-height:48px;
+  border-radius:17px;
+  background:#eef6ff;
+  color:#123c68;
+  font-weight:950;
+  border:1px solid rgba(45,120,255,.18);
+}
+.resultBox {
+  display:none;
+  margin-top:14px;
+  padding:14px;
+  border-radius:20px;
+  background:#f8fafc;
+  border:1px solid var(--line);
+}
+.resultBox.active { display:block; }
+.resultTitle { font-size:18px; font-weight:950; margin-bottom:6px; }
+.resultTitle.good { color:#15803d; }
+.resultTitle.bad { color:#be123c; }
+.explanation {
+  margin-top:10px;
+  color:#334155;
+  line-height:1.55;
+  font-size:14px;
+}
+.nextBtn {
+  display:none;
+  width:100%;
+  min-height:52px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  color:#fff;
+  font-weight:950;
+  font-size:16px;
+  margin-top:12px;
+}
+.nextBtn.active { display:block; }
+.rankRow {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.rankRow:last-child { border-bottom:0; }
+.rankName { font-weight:950; }
+.rankMoney { font-weight:950; color:#123c68; }
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(16px);
+  z-index:80;
+  max-width:min(420px, calc(100vw - 28px));
+  padding:12px 14px;
+  border-radius:18px;
+  color:#fff;
+  background:rgba(15,23,42,.92);
+  box-shadow:0 18px 38px rgba(2,6,23,.28);
+  opacity:0;
+  pointer-events:none;
+  transition:.18s ease;
+  font-weight:850;
+  font-size:14px;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* polished entry */
+.entry {
+  position:relative;
+  justify-content:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(244,182,63,.34), transparent 26%),
+    radial-gradient(circle at 16% 14%, rgba(45,120,255,.22), transparent 28%),
+    linear-gradient(160deg,#f7fbff,#fff6df 52%,#edf5ff);
+}
+.entry::before,
+.entry::after {
+  content:"";
+  position:absolute;
+  border-radius:999px;
+  filter:blur(.2px);
+  opacity:.85;
+  pointer-events:none;
+}
+.entry::before {
+  width:170px;height:170px;
+  right:-72px;top:72px;
+  background:linear-gradient(135deg,rgba(18,60,104,.12),rgba(45,120,255,.08));
+}
+.entry::after {
+  width:210px;height:210px;
+  left:-92px;bottom:70px;
+  background:linear-gradient(135deg,rgba(244,182,63,.18),rgba(255,255,255,.22));
+}
+.entryCard {
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:34px 20px 22px;
+  border-radius:34px;
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 24px 60px rgba(15,23,42,.14);
+  backdrop-filter:blur(16px);
+}
+.brandChip {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:34px;
+  padding:0 16px;
+  border-radius:999px;
+  color:#123c68;
+  background:linear-gradient(135deg,#fff7db,#ffffff);
+  border:1px solid rgba(244,182,63,.42);
+  font-weight:950;
+  letter-spacing:.12em;
+  box-shadow:0 8px 20px rgba(244,182,63,.14);
+}
+.entryTitleMain {
+  margin:18px 0 0;
+  font-size:42px;
+  line-height:1.04;
+  letter-spacing:-.04em;
+  color:#0b2545;
+  text-shadow:0 2px 0 rgba(255,255,255,.85);
+}
+.entryTitleMain .goldText {
+  color:#c98710;
+  background:linear-gradient(135deg,#c98710,#f4b63f,#ffe08a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:none;
+}
+.versionPill {
+  display:inline-flex;
+  margin:14px 0 10px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:#eef6ff;
+  color:#123c68;
+  border:1px solid rgba(45,120,255,.16);
+  font-size:14px;
+  font-weight:950;
+}
+.entryMiniCards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:18px 0 4px;
+}
+.entryMiniCard {
+  min-height:62px;
+  padding:9px 6px;
+  border-radius:18px;
+  background:#fff;
+  border:1px solid rgba(16,35,61,.08);
+  box-shadow:0 8px 16px rgba(15,23,42,.05);
+  color:#123c68;
+  font-size:11px;
+  font-weight:900;
+  line-height:1.35;
+}
+.entryMiniCard b { display:block; font-size:22px; line-height:1; margin-bottom:5px; }
+
+/* random draw category icons */
+.randomCard {
+  position:relative;
+  overflow:hidden;
+}
+.randomCard::before {
+  content:"";
+  position:absolute;
+  inset:-80px auto auto 50%;
+  width:220px;height:220px;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:radial-gradient(circle,rgba(244,182,63,.28),rgba(45,120,255,.05) 62%,transparent 70%);
+  pointer-events:none;
+}
+.drawIconWheel {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin:0 auto 16px;
+}
+.drawIcon {
+  min-height:68px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  gap:4px;
+  background:#fff;
+  border:1px solid rgba(16,35,61,.08);
+  box-shadow:0 10px 18px rgba(15,23,42,.06);
+  color:#123c68;
+  font-size:23px;
+  font-weight:950;
+}
+.drawIcon small {
+  display:block;
+  font-size:10px;
+  line-height:1.05;
+  color:#475569;
+  font-weight:950;
+}
+.drawIcon:nth-child(1){background:linear-gradient(180deg,#f7fbff,#d9ecff)}
+.drawIcon:nth-child(2){background:linear-gradient(180deg,#fbfffb,#e4f7dc)}
+.drawIcon:nth-child(3){background:linear-gradient(180deg,#ffffff,#eee2ff)}
+.drawIcon:nth-child(4){background:linear-gradient(180deg,#fffaf0,#ffe6bb)}
+.drawIcon:nth-child(5){background:linear-gradient(180deg,#fff7fb,#ffdde9)}
+.randomTitle,.randomHint,.randomDrawBtn { position:relative; z-index:1; }
+.randomCategoryPreview {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin-top:12px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid rgba(16,35,61,.08);
+  color:#64748b;
+  font-size:12px;
+  font-weight:950;
+}
+
+/* polished restart / end modals */
+.confirmSheet {
+  text-align:center;
+  padding:20px;
+}
+.confirmIcon {
+  width:72px;
+  height:72px;
+  margin:2px auto 12px;
+  display:grid;
+  place-items:center;
+  border-radius:26px;
+  background:linear-gradient(135deg,#fff7db,#ffe6bb);
+  box-shadow:0 14px 26px rgba(244,182,63,.20);
+  font-size:34px;
+}
+.confirmTitle {
+  font-size:22px;
+  font-weight:950;
+  color:#0b2545;
+  margin:0 0 8px;
+  letter-spacing:-.02em;
+}
+.confirmText {
+  margin:0 auto 14px;
+  max-width:310px;
+  color:#64748b;
+  line-height:1.6;
+  font-size:14px;
+  font-weight:800;
+}
+.confirmActions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.endHero {
+  text-align:center;
+  padding:18px 8px 10px;
+  border-radius:26px;
+  background:linear-gradient(160deg,#fff7db,#ffffff 58%,#eef6ff);
+  border:1px solid rgba(244,182,63,.26);
+  margin-bottom:10px;
+}
+.endTrophy {
+  width:72px;
+  height:72px;
+  margin:0 auto 10px;
+  border-radius:27px;
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  background:linear-gradient(135deg,#123c68,#2d78ff);
+  color:#fff;
+  box-shadow:0 16px 30px rgba(45,120,255,.22);
+}
+.endTitle {
+  font-size:24px;
+  font-weight:950;
+  color:#0b2545;
+  margin:0;
+}
+.endSub {
+  margin-top:5px;
+  color:#64748b;
+  font-size:13px;
+  font-weight:850;
+}
+.rankRow {
+  margin-bottom:8px;
+  padding:13px 12px;
+  border-radius:18px;
+  background:#f8fafc;
+  border:1px solid rgba(16,35,61,.07);
+}
+.rankRow:first-child {
+  background:linear-gradient(135deg,#fff7db,#ffffff);
+  border-color:rgba(244,182,63,.35);
+}
+
+@media (max-height:680px) {
+  .categoryCard { min-height:76px; padding:12px; }
+  .catIcon { width:48px; height:48px; border-radius:16px; }
+  .teamCard { min-height:88px; }
+  h1 { font-size:30px; }
+}
+
+
+/* compact mobile operation: reduce visual height and remove visible scrollbars */
+* {
+  scrollbar-width:none;
+}
+*::-webkit-scrollbar {
+  width:0;
+  height:0;
+  display:none;
+}
+.entryCard {
+  padding:38px 22px 26px;
+}
+.entryTitleMain {
+  margin-top:20px;
+  font-size:44px;
+}
+.versionPill {
+  margin:18px 0 20px;
+}
+.entry .primaryBtn {
+  margin-top:10px;
+}
+.mainArea {
+  overflow:auto;
+}
+.randomDrawPanel {
+  min-height:260px;
+  padding:12px 4px;
+}
+.randomCard {
+  padding:22px 18px;
+}
+.randomHint {
+  font-size:13px;
+  line-height:1.45;
+}
+.randomDrawBtn {
+  margin-top:18px;
+}
+.randomCategoryPreview {
+  display:none !important;
+}
+.questionSheet {
+  max-height:calc(100svh - 18px);
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  padding:12px 14px 14px;
+  border-radius:26px;
+}
+.questionSheet .qHead {
+  flex:0 0 auto;
+  padding-bottom:8px;
+}
+.questionSheet .qMeta {
+  margin-bottom:6px;
+  gap:5px;
+}
+.questionSheet .badge {
+  height:24px;
+  padding:0 9px;
+  font-size:11px;
+}
+.questionSheet #qForTeam {
+  font-size:14px;
+  line-height:1.2;
+}
+.questionSheet .timer {
+  min-width:54px;
+  height:44px;
+  border-radius:16px;
+  font-size:18px;
+}
+.questionSheet .questionText {
+  flex:0 0 auto;
+  margin:10px 0 9px;
+  font-size:16px;
+  line-height:1.36;
+  letter-spacing:-.01em;
+}
+.questionSheet .optionList {
+  flex:0 0 auto;
+  gap:7px;
+}
+.questionSheet .optionBtn {
+  min-height:48px;
+  padding:9px 12px;
+  border-radius:17px;
+  font-size:14px;
+  line-height:1.28;
+}
+.questionSheet .optionBtn .letter {
+  width:26px;
+  height:26px;
+  border-radius:9px;
+  margin-right:7px;
+}
+.questionSheet .qActions {
+  grid-template-columns:1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.questionSheet .smallAction {
+  min-height:44px;
+  border-radius:16px;
+  font-size:14px;
+}
+.questionSheet .resultBox {
+  flex:0 1 auto;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:18px;
+  font-size:13px;
+  line-height:1.35;
+  overflow:hidden;
+}
+.questionSheet .resultTitle {
+  font-size:16px;
+  margin-bottom:4px;
+}
+.questionSheet #answerLine,
+.questionSheet #fineLine {
+  font-size:13px;
+  line-height:1.35;
+}
+.questionSheet .explanation {
+  margin-top:7px;
+  font-size:12px;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.questionSheet .nextBtn {
+  flex:0 0 auto;
+  min-height:46px;
+  border-radius:16px;
+  font-size:15px;
+  margin-top:8px;
+}
+@media (max-height:720px) {
+  .questionSheet { padding:10px 12px 12px; border-radius:24px; }
+  .questionSheet .badge { height:22px; font-size:10px; padding:0 8px; }
+  .questionSheet .timer { min-width:50px; height:40px; font-size:17px; }
+  .questionSheet .questionText { font-size:15px; line-height:1.32; margin:8px 0; }
+  .questionSheet .optionList { gap:6px; }
+  .questionSheet .optionBtn { min-height:43px; padding:8px 10px; font-size:13px; }
+  .questionSheet .smallAction { min-height:40px; }
+  .questionSheet .resultBox { padding:9px 10px; margin-top:7px; }
+  .questionSheet .explanation { -webkit-line-clamp:1; }
+  .questionSheet .nextBtn { min-height:42px; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="entryScreen" class="screen entry active">
+    <div class="entryCard">
+      <div class="brandChip">CONBIZ</div>
+      <h1 class="entryTitleMain"><span class="goldText">勞基法</span><br>大富翁</h1>
+      <div class="versionPill">手機抽題競賽版 v1</div>
+      <button class="primaryBtn" onclick="showScreen('setupScreen')">進入遊戲設定</button>
+    </div>
+  </section>
+
+  <section id="setupScreen" class="screen">
+    <div class="header">
+      <button class="iconBtn" onclick="showScreen('entryScreen')">‹</button>
+      <div class="headerTitle">規則與隊伍</div>
+      <button class="iconBtn" onclick="resetSetup()">↺</button>
+    </div>
+
+    <div class="setupScroll">
+      <div class="panel">
+        <div class="rules">
+          <div class="ruleItem"><b>01</b><span>每隊初始資金 $500,000，每隊共 15 回合。</span></div>
+          <div class="ruleItem"><b>02</b><span>每回合由目前隊伍系統隨機抽題五大法規。</span></div>
+          <div class="ruleItem"><b>03</b><span>法規分類為勞基法、就服法、勞工保險條例、職安生法、性平工作法。</span></div>
+          <div class="ruleItem"><b>04</b><span>每隊有「刪去法」可使用：每隊 3 張，使用後刪除兩個錯誤選項。</span></div>
+          <div class="ruleItem"><b>05</b><span>回合全部結束後結算勝利隊伍。</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px;">
+        <div class="sectionLabel" style="margin:0 0 12px;">
+          <strong>遊戲設定</strong>
+          <span>隊伍與題庫模式</span>
+        </div>
+        <div class="settingRows">
+          <div class="settingRow">
+            <div class="teamCountLabel">隊伍數量</div>
+            <div class="segmentGroup">
+              <label><input type="radio" name="teamCount" value="1" onchange="updateTeamInputs()"><span>1 隊</span></label>
+              <label><input type="radio" name="teamCount" value="2" onchange="updateTeamInputs()"><span>2 隊</span></label>
+              <label><input type="radio" name="teamCount" value="3" onchange="updateTeamInputs()" checked><span>3 隊</span></label>
+            </div>
+          </div>
+          <div class="settingRow">
+            <div class="teamCountLabel">題庫模式</div>
+            <div class="segmentGroup two">
+              <label><input type="radio" name="quizMode" value="random" checked><span>隨機題庫</span></label>
+              <label><input type="radio" name="quizMode" value="self"><span>自選分類</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="teamSetup">
+          <div class="teamInput" id="teamInputWrap0"><label>第一隊</label><input id="teamName0" value="第一隊" maxlength="10"></div>
+          <div class="teamInput" id="teamInputWrap1"><label>第二隊</label><input id="teamName1" value="第二隊" maxlength="10"></div>
+          <div class="teamInput" id="teamInputWrap2"><label>第三隊</label><input id="teamName2" value="第三隊" maxlength="10"></div>
+        </div>
+      </div>
+
+      <button class="primaryBtn" onclick="startGame()">開始遊戲</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="screen game">
+    <div class="statusBar">
+      <div class="statusTop">
+        <div class="statusTitle">遊戲狀態快報</div>
+        <button class="resetSmall" onclick="confirmRestart()">重開</button>
+      </div>
+      <div class="statusGrid">
+        <div class="statusPill">
+          <div class="statusLabel">目前隊伍</div>
+          <div id="currentTeamText" class="statusValue">第一隊</div>
+        </div>
+        <div class="statusPill">
+          <div class="statusLabel">回合數</div>
+          <div id="roundText" class="statusValue">1/15</div>
+        </div>
+        <div class="statusPill">
+          <div class="statusLabel">刪去法</div>
+          <div id="cardText" class="statusValue">3張</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mainArea">
+      <div class="sectionLabel">
+        <strong id="pickerTitle">系統隨機抽題</strong>
+        <span id="progressText">總進度 0/45</span>
+      </div>
+      <div id="randomDrawPanel" class="randomDrawPanel">
+        <div class="randomCard">
+          <div class="drawIconWheel" aria-hidden="true">
+            <div class="drawIcon">⏱️<small>勞基法</small></div>
+            <div class="drawIcon">🧾<small>就服法</small></div>
+            <div class="drawIcon">🛡️<small>勞保</small></div>
+            <div class="drawIcon">🏗️<small>職安</small></div>
+            <div class="drawIcon">🌈<small>性平</small></div>
+          </div>
+          <div class="randomTitle">五大法規・系統隨機抽題</div>
+          <div class="randomHint">點擊後系統會直接從五大法規中隨機抽出一題。</div>
+          <button class="randomDrawBtn" onclick="openRandomQuestion()">系統隨機抽題</button>
+        </div>
+      </div>
+      <div id="categoryGrid" class="categoryGrid"></div>
+    </div>
+
+    <div id="teamDock" class="teamDock"></div>
+  </section>
+</div>
+
+<div id="questionModal" class="modal">
+  <div class="sheet questionSheet">
+    <div class="qHead">
+      <div>
+        <div class="qMeta">
+          <span id="qCategory" class="badge">分類</span>
+          <span id="qDifficulty" class="badge">難度</span>
+          <span id="qPenalty" class="badge">扣款</span>
+        </div>
+        <div id="qForTeam" style="font-weight:950;color:#123c68;">目前隊伍</div>
+      </div>
+      <div id="timer" class="timer">20</div>
+    </div>
+
+    <div id="questionText" class="questionText"></div>
+    <div id="optionList" class="optionList"></div>
+
+    <div class="qActions">
+      <button id="eliminateBtn" class="smallAction" onclick="useEliminate()">使用刪去法</button>
+    </div>
+
+    <div id="resultBox" class="resultBox">
+      <div id="resultTitle" class="resultTitle"></div>
+      <div id="answerLine"></div>
+      <div id="fineLine" style="margin-top:6px;font-weight:900;"></div>
+      <div id="explanation" class="explanation"></div>
+    </div>
+
+    <button id="nextBtn" class="nextBtn" onclick="nextTurn()">下一隊</button>
+  </div>
+</div>
+
+<div id="endModal" class="modal">
+  <div class="sheet">
+    <div class="endHero">
+      <div class="endTrophy">🏆</div>
+      <h2 class="endTitle">遊戲結束</h2>
+      <div class="endSub">回合全部完成，以下為最終資金排名</div>
+    </div>
+    <div id="rankList" style="margin-top:10px;"></div>
+    <button class="primaryBtn" onclick="confirmRestart()">重新開始</button>
+  </div>
+</div>
+
+<div id="restartModal" class="modal">
+  <div class="sheet confirmSheet">
+    <div class="confirmIcon">↺</div>
+    <h2 class="confirmTitle">確定要重新開始？</h2>
+    <p class="confirmText">目前遊戲進度會被清除，隊伍金額、回合數與刪去法使用狀態都會重新計算。</p>
+    <div class="confirmActions">
+      <button class="secondaryBtn" style="margin-top:0;" onclick="closeRestartModal()">取消</button>
+      <button class="dangerBtn" style="margin-top:0;" onclick="performRestart()">確認重開</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const QUESTIONS = [{"id":1,"category":"就業服務法","difficulty":"基礎","question":"徵才廣告標示「限30歲以下」，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行設定年齡"},{"key":"B","text":"不合法，可能涉及年齡歧視"},{"key":"C","text":"合法，只要薪資高於市場"},{"key":"D","text":"視職缺急迫程度"}],"answer":"B","explanation":"就業服務法第5條第1項（雇主不得以年齡等因素對求職人或員工為歧視）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":2,"category":"就業服務法","difficulty":"基礎","question":"徵才條件寫「限女性，形象佳」，且未具職務必要性，下列何者正確？","options":[{"key":"A","text":"合法，屬公司形象需求"},{"key":"B","text":"合法，服務業皆可如此要求"},{"key":"C","text":"不合法，可能涉及性別與容貌歧視"},{"key":"D","text":"視主管喜好"}],"answer":"C","explanation":"就業服務法第5條第1項（不得以性別、容貌、五官等因素為就業歧視）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":3,"category":"就業服務法","difficulty":"基礎","question":"職缺經常性薪資未達4萬元，公司未揭示薪資範圍，下列何者正確？","options":[{"key":"A","text":"合法，薪資可面議"},{"key":"B","text":"不合法，應公開揭示或告知薪資範圍"},{"key":"C","text":"合法，只要面試時再講"},{"key":"D","text":"視平台規範"}],"answer":"B","explanation":"就業服務法第5條第2項第6款（職缺經常性薪資未達4萬元者，應公開揭示或告知薪資範圍）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":4,"category":"就業服務法","difficulty":"基礎","question":"招募廣告內容寫有供餐、交通車，但實際完全沒有，下列何者正確？","options":[{"key":"A","text":"合法，屬招募話術"},{"key":"B","text":"不合法，可能構成不實廣告或揭示"},{"key":"C","text":"合法，只要錄取後說明"},{"key":"D","text":"視求職者是否錄取"}],"answer":"B","explanation":"就業服務法第5條第2項第1款（雇主招募或僱用員工不得為不實之廣告或揭示）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":5,"category":"就業服務法","difficulty":"基礎","question":"面試時公司留置求職者身分證正本，表示錄取後再歸還，下列何者正確？","options":[{"key":"A","text":"合法，方便建檔"},{"key":"B","text":"不合法，不得留置身分證或證明文件"},{"key":"C","text":"合法，只要求職者同意"},{"key":"D","text":"視公司是否保管妥善"}],"answer":"B","explanation":"就業服務法第5條第2項第2款（不得違反求職人意思留置國民身分證、工作憑證或其他證明文件）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":6,"category":"就業服務法","difficulty":"基礎","question":"公司要求求職者繳交保證金才安排面試，下列何者正確？","options":[{"key":"A","text":"合法，可避免爽約"},{"key":"B","text":"不合法，不得扣留財物或收取保證金"},{"key":"C","text":"合法，只要錄取後退還"},{"key":"D","text":"視保證金金額"}],"answer":"B","explanation":"就業服務法第5條第2項第3款（雇主招募或僱用員工不得扣留財物或收取保證金）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":7,"category":"就業服務法","difficulty":"基礎","question":"公司要求求職者提供與工作無關的家庭財產資料，下列何者正確？","options":[{"key":"A","text":"合法，公司可全面評估"},{"key":"B","text":"不合法，不得要求非屬就業所需之隱私資料"},{"key":"C","text":"合法，只要資料不外流"},{"key":"D","text":"視人資判斷"}],"answer":"B","explanation":"就業服務法第5條第2項第2款（不得要求提供非屬就業所需之隱私資料）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":8,"category":"就業服務法","difficulty":"基礎","question":"公司要求求職者從事違背善良風俗的工作，下列何者正確？","options":[{"key":"A","text":"合法，求職者同意即可"},{"key":"B","text":"不合法，雇主不得指派從事違背公共秩序或善良風俗之工作"},{"key":"C","text":"合法，只要薪資較高"},{"key":"D","text":"視工作地點"}],"answer":"B","explanation":"就業服務法第5條第2項第4款（不得指派求職人或員工從事違背公共秩序或善良風俗之工作）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":9,"category":"就業服務法","difficulty":"基礎","question":"私立就業服務機構未取得許可即從事職業介紹，下列何者正確？","options":[{"key":"A","text":"合法，只要免費服務"},{"key":"B","text":"不合法，應取得許可證後始得從事就業服務業務"},{"key":"C","text":"合法，只要有公司登記"},{"key":"D","text":"視介紹人數"}],"answer":"B","explanation":"就業服務法第34條第2項（未經許可，不得從事就業服務業務）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":10,"category":"就業服務法","difficulty":"基礎","question":"就業服務機構將求職者資料提供給非推介必要之第三人，下列何者正確？","options":[{"key":"A","text":"合法，資料可自由使用"},{"key":"B","text":"不合法，除推介就業必要外不得對外公開"},{"key":"C","text":"合法，只要未收費"},{"key":"D","text":"視求職者是否錄取"}],"answer":"B","explanation":"就業服務法第9條（就業服務機構及人員對雇主與求職人資料，除推介就業必要外不得公開）","realFine":"3萬～15萬元（依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":11,"category":"就業服務法","difficulty":"基礎","question":"招募文案寫「不限性別、年齡，具倉儲經驗佳」，下列何者正確？","options":[{"key":"A","text":"合法，屬職務能力條件"},{"key":"B","text":"不合法，不得要求經驗"},{"key":"C","text":"不合法，仍屬歧視"},{"key":"D","text":"視主管喜好"}],"answer":"A","explanation":"就業服務法第5條第1項（禁止以特定身分因素歧視；與職務能力直接相關之條件原則可設定）","realFine":"30萬～150萬元（若涉及歧視，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":12,"category":"就業服務法","difficulty":"基礎","question":"職缺薪資為45,000元，公司未揭示薪資範圍，下列何者較正確？","options":[{"key":"A","text":"必然違法"},{"key":"B","text":"不一定違反第5條第2項第6款，因該款針對未達4萬元職缺"},{"key":"C","text":"一定要罰150萬元"},{"key":"D","text":"只要寫面議就違法"}],"answer":"B","explanation":"就業服務法第5條第2項第6款（經常性薪資未達4萬元者，應揭示或告知薪資範圍）","realFine":"6萬～30萬元（若屬未達4萬元且未揭示，依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":13,"category":"就業服務法","difficulty":"基礎","question":"公司資遣員工時，未於離職10日前辦理資遣通報，下列何者正確？","options":[{"key":"A","text":"合法，資遣通報非必要"},{"key":"B","text":"不合法，應依法列冊通報"},{"key":"C","text":"合法，只要有給資遣費"},{"key":"D","text":"視員工是否要就業輔導"}],"answer":"B","explanation":"就業服務法第33條第1項（雇主資遣員工時，應於員工離職10日前列冊通報）","realFine":"3萬～15萬元（依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":14,"category":"就業服務法","difficulty":"基礎","question":"在罷工期間，就業服務機構仍推介求職者到該場所工作，下列何者正確？","options":[{"key":"A","text":"合法，只要求職者願意"},{"key":"B","text":"不合法，罷工期間不得推介至該場所工作"},{"key":"C","text":"合法，只要不是同職務"},{"key":"D","text":"視雇主需求"}],"answer":"B","explanation":"就業服務法第10條（依法罷工期間，就業服務機構不得推介求職人至該場所工作）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":15,"category":"就業服務法","difficulty":"基礎","question":"私立就業服務機構未置符合規定資格及數額之就業服務專業人員，下列何者正確？","options":[{"key":"A","text":"合法，公司有人資即可"},{"key":"B","text":"不合法，應置符合資格與數額之專業人員"},{"key":"C","text":"合法，只要負責人有經驗"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"就業服務法第36條第1項（私立就業服務機構應置符合規定資格及數額之就業服務專業人員）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":16,"category":"就業服務法","difficulty":"基礎","question":"就業服務專業人員允許他人借用自己名義執行業務，下列何者正確？","options":[{"key":"A","text":"合法，都是同公司人員"},{"key":"B","text":"不合法，不得允許他人假藉本人名義從事就業服務業務"},{"key":"C","text":"合法，只要主管同意"},{"key":"D","text":"視是否收費"}],"answer":"B","explanation":"就業服務法第37條（就業服務專業人員不得允許他人假藉本人名義從事就業服務業務）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":17,"category":"就業服務法","difficulty":"基礎","question":"公司在職缺資訊清楚揭露工作地點、薪資範圍與工作內容，下列何者正確？","options":[{"key":"A","text":"合法，較符合真實揭露原則"},{"key":"B","text":"不合法，資訊不能太完整"},{"key":"C","text":"不合法，薪資不可公開"},{"key":"D","text":"視平台規則"}],"answer":"A","explanation":"就業服務法第5條第2項第1款及第6款（招募資訊不得不實；未達4萬元職缺應揭示薪資範圍）","realFine":"6萬～150萬元（依違反態樣可能適用第65條或第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":18,"category":"就業服務法","difficulty":"基礎","question":"公司以『星座不合』拒絕求職者，下列何者正確？","options":[{"key":"A","text":"合法，主管可看團隊氣場"},{"key":"B","text":"不合法，星座屬就業服務法明列禁止歧視因素"},{"key":"C","text":"合法，只要未寫在廣告"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以星座等因素歧視求職人或員工）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":19,"category":"就業服務法","difficulty":"基礎","question":"公司要求求職者填寫血型，並依血型決定是否錄用，下列何者正確？","options":[{"key":"A","text":"合法，屬性格參考"},{"key":"B","text":"不合法，血型屬禁止歧視因素"},{"key":"C","text":"合法，只要未公開"},{"key":"D","text":"視職務性質"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以血型等因素歧視求職人或員工）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":20,"category":"就業服務法","difficulty":"基礎","question":"公司因求職者曾加入工會而拒絕錄用，下列何者正確？","options":[{"key":"A","text":"合法，避免勞資爭議"},{"key":"B","text":"不合法，以往工會會員身分不得作為歧視理由"},{"key":"C","text":"合法，只要不明講"},{"key":"D","text":"視職務敏感度"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以以往工會會員身分為由歧視求職人或員工）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":21,"category":"就業服務法","difficulty":"情境","question":"招募客服人員時，廣告寫「需輪班、國語台語流利」，並未限制性別年齡，下列何者正確？","options":[{"key":"A","text":"合法，屬職務需求描述"},{"key":"B","text":"不合法，語言條件一定歧視"},{"key":"C","text":"不合法，輪班不能寫"},{"key":"D","text":"視主管決定"}],"answer":"A","explanation":"就業服務法第5條第1項（禁止歧視；與工作內容直接相關之能力條件原則可載明）","realFine":"30萬～150萬元（若構成歧視，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":22,"category":"就業服務法","difficulty":"情境","question":"招募倉儲人員寫「限男性，需搬重物」，未先評估是否可用體能條件取代性別限制，下列何者較正確？","options":[{"key":"A","text":"合法，搬重物一定限男性"},{"key":"B","text":"不合法，應以職務所需能力條件描述，避免性別歧視"},{"key":"C","text":"合法，只要現場多為男性"},{"key":"D","text":"視應徵人數"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以性別歧視求職人）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":23,"category":"就業服務法","difficulty":"情境","question":"職缺月薪32,000元，招募貼文只寫『薪資面議』，下列何者正確？","options":[{"key":"A","text":"合法，面議即可"},{"key":"B","text":"不合法，未達4萬元應揭示或告知薪資範圍"},{"key":"C","text":"合法，只要私訊告知"},{"key":"D","text":"視平台規範"}],"answer":"B","explanation":"就業服務法第5條第2項第6款（未達4萬元職缺應揭示或告知薪資範圍）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":24,"category":"就業服務法","difficulty":"情境","question":"求職者面試時，公司要求先交手機作為保證，離開再還，下列何者正確？","options":[{"key":"A","text":"合法，避免錄音"},{"key":"B","text":"不合法，可能屬扣留財物"},{"key":"C","text":"合法，所有人都一樣就可以"},{"key":"D","text":"視手機價值"}],"answer":"B","explanation":"就業服務法第5條第2項第3款（不得扣留求職人或員工財物或收取保證金）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":25,"category":"就業服務法","difficulty":"情境","question":"面試表單詢問是否懷孕、是否計畫結婚，且與職務無關，下列何者較正確？","options":[{"key":"A","text":"合法，人資可了解穩定度"},{"key":"B","text":"不合法，可能要求非屬就業所需之隱私資料並涉及歧視"},{"key":"C","text":"合法，只要不錄用原因不寫明"},{"key":"D","text":"視求職者是否回答"}],"answer":"B","explanation":"就業服務法第5條第1項及第2項第2款（不得以婚姻等因素歧視，亦不得要求非就業所需隱私資料）","realFine":"6萬～150萬元（依違反態樣適用第65條或第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":26,"category":"就業服務法","difficulty":"情境","question":"公司在廣告寫『錄取後需支付制服保證金2,000元』，下列何者正確？","options":[{"key":"A","text":"合法，制服有成本"},{"key":"B","text":"不合法，招募或僱用不得收取保證金"},{"key":"C","text":"合法，離職退還即可"},{"key":"D","text":"視制服價格"}],"answer":"B","explanation":"就業服務法第5條第2項第3款（不得扣留財物或收取保證金）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":27,"category":"就業服務法","difficulty":"情境","question":"派遣顧問將候選人履歷傳給與職缺無關的客戶做行銷，下列何者正確？","options":[{"key":"A","text":"合法，有助增加媒合機會"},{"key":"B","text":"不合法，求職人資料除推介就業必要外不得公開"},{"key":"C","text":"合法，只要遮住電話"},{"key":"D","text":"視客戶是否錄用"}],"answer":"B","explanation":"就業服務法第9條（求職人資料除推介就業必要外不得對外公開）","realFine":"3萬～15萬元（依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":28,"category":"就業服務法","difficulty":"情境","question":"公司因大量裁員需要，於員工離職10日前列冊通報地方主管機關及公立就服機構，下列何者正確？","options":[{"key":"A","text":"合法，符合資遣通報規定"},{"key":"B","text":"不合法，必須30日前通報"},{"key":"C","text":"不合法，只能員工自己通報"},{"key":"D","text":"視裁員人數"}],"answer":"A","explanation":"就業服務法第33條第1項（資遣員工應於離職10日前列冊通報）","realFine":"3萬～15萬元（未通報依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":29,"category":"就業服務法","difficulty":"情境","question":"人力仲介公司已取得私立就業服務機構許可證，並定期更新，下列何者正確？","options":[{"key":"A","text":"合法，符合許可制度"},{"key":"B","text":"不合法，仲介一律禁止"},{"key":"C","text":"合法但不得收任何費用"},{"key":"D","text":"視是否有網站"}],"answer":"A","explanation":"就業服務法第34條（私立就業服務機構應取得許可證並定期更新）","realFine":"30萬～150萬元（未經許可從事就業服務，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":30,"category":"就業服務法","difficulty":"情境","question":"招募廣告寫『保障月入80,000』，但實際平均僅32,000且無保障制度，下列何者正確？","options":[{"key":"A","text":"合法，屬吸引文案"},{"key":"B","text":"不合法，可能為不實廣告或揭示"},{"key":"C","text":"合法，只要部分人達到"},{"key":"D","text":"視候選人是否相信"}],"answer":"B","explanation":"就業服務法第5條第2項第1款（不得為不實之廣告或揭示）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":31,"category":"就業服務法","difficulty":"情境","question":"職缺需要夜間值班，公司在廣告寫明夜班時段與津貼，下列何者正確？","options":[{"key":"A","text":"合法，有助求職人理解真實條件"},{"key":"B","text":"不合法，不得公開工時"},{"key":"C","text":"不合法，夜班不可招募"},{"key":"D","text":"視求職者是否詢問"}],"answer":"A","explanation":"就業服務法第5條第2項第1款（招募資訊應避免不實或誤導；真實揭露工作條件較符合法規精神）","realFine":"30萬～150萬元（若不實，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":32,"category":"就業服務法","difficulty":"情境","question":"公司面試時要求交出金融卡與密碼作為薪轉設定，下列何者正確？","options":[{"key":"A","text":"合法，為薪轉需要"},{"key":"B","text":"不合法，可能涉及扣留財物及要求非必要隱私資料"},{"key":"C","text":"合法，錄取後才違法"},{"key":"D","text":"視求職者同意"}],"answer":"B","explanation":"就業服務法第5條第2項第2款、第3款（不得要求非就業所需隱私資料、不得扣留財物）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":33,"category":"就業服務法","difficulty":"情境","question":"公司用『只要女生，男生勿擾』在社群招募行政人員，下列何者正確？","options":[{"key":"A","text":"合法，行政多為女性"},{"key":"B","text":"不合法，可能性別歧視"},{"key":"C","text":"合法，只要未收費"},{"key":"D","text":"視粉絲團規定"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以性別為由歧視求職人）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":34,"category":"就業服務法","difficulty":"情境","question":"面試時詢問求職者可否配合久站與搬運，未限制性別或年齡，下列何者正確？","options":[{"key":"A","text":"合法，屬職務必要能力確認"},{"key":"B","text":"不合法，不能問體能"},{"key":"C","text":"不合法，應直接限男性"},{"key":"D","text":"視求職者回答"}],"answer":"A","explanation":"就業服務法第5條第1項（禁止身分因素歧視；確認職務必要能力原則可行）","realFine":"30萬～150萬元（若轉為歧視條件，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":35,"category":"就業服務法","difficulty":"情境","question":"公立就服機構於勞資爭議調解期間，仍推介求職者到該爭議場所補人，下列何者正確？","options":[{"key":"A","text":"合法，補人可維持營運"},{"key":"B","text":"不合法，符合法定情形時不得推介至勞資爭議場所"},{"key":"C","text":"合法，只要不是罷工"},{"key":"D","text":"視雇主需求"}],"answer":"B","explanation":"就業服務法第10條（涉及勞方多數人權利之勞資爭議在調解期間，不得推介至該場所）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":36,"category":"就業服務法","difficulty":"情境","question":"公司在招募文案寫『需具堆高機證照』，下列何者正確？","options":[{"key":"A","text":"合法，屬職務必要資格"},{"key":"B","text":"不合法，證照要求是歧視"},{"key":"C","text":"不合法，會排除新人"},{"key":"D","text":"視應徵人數"}],"answer":"A","explanation":"就業服務法第5條第1項（職務必要資格原則可設定，但不得以禁止歧視因素排除）","realFine":"30萬～150萬元（若構成歧視，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":37,"category":"就業服務法","difficulty":"情境","question":"公司為篩選會計職缺，詢問求職者是否有相關會計證照與經驗，下列何者正確？","options":[{"key":"A","text":"合法，屬工作能力與資格確認"},{"key":"B","text":"不合法，任何篩選都違法"},{"key":"C","text":"不合法，只能抽籤錄取"},{"key":"D","text":"視主管喜好"}],"answer":"A","explanation":"就業服務法第5條第1項（禁止歧視；與工作能力直接相關之條件原則可作為徵才條件）","realFine":"30萬～150萬元（若構成歧視，依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":38,"category":"就業服務法","difficulty":"情境","question":"私立就業服務機構要求求職者支付超過規定標準之費用，下列何者正確？","options":[{"key":"A","text":"合法，服務有成本"},{"key":"B","text":"不合法，超收費用會依倍數裁罰"},{"key":"C","text":"合法，只要求職者同意"},{"key":"D","text":"視是否開發票"}],"answer":"B","explanation":"就業服務法第40條第1項第5款及第66條（違反收費標準者，按超收金額處10倍至20倍罰鍰）","realFine":"超收金額10倍～20倍（依就業服務法第66條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":39,"category":"就業服務法","difficulty":"情境","question":"私立就業服務機構依法設置合格專業人員並辦理服務，下列何者正確？","options":[{"key":"A","text":"合法，符合專業人員設置要求"},{"key":"B","text":"不合法，民間不得做就服"},{"key":"C","text":"合法但不得留資料"},{"key":"D","text":"視客戶數量"}],"answer":"A","explanation":"就業服務法第36條（私立就服機構應置符合規定資格及數額之就業服務專業人員）","realFine":"6萬～30萬元（若違反，依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":40,"category":"就業服務法","difficulty":"情境","question":"公司資遣名單已列冊通報，但未告知員工資遣原因，下列何者較正確？","options":[{"key":"A","text":"通報不等於免除其他勞動法義務"},{"key":"B","text":"只要通報就完全合法"},{"key":"C","text":"不需要資遣理由"},{"key":"D","text":"員工不能再爭議"}],"answer":"A","explanation":"就業服務法第33條僅規範資遣通報；資遣是否合法仍需依其他勞動法令判斷","realFine":"3萬～15萬元（未通報依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":41,"category":"就業服務法","difficulty":"陷阱","question":"廣告寫『年輕有活力』但未寫年齡限制，下列何者正確？","options":[{"key":"A","text":"一定合法，沒寫數字就沒事"},{"key":"B","text":"可能違法，仍可能構成年齡間接歧視"},{"key":"C","text":"一定合法，屬廣告美化"},{"key":"D","text":"視求職者年齡"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以年齡歧視；實務上用語仍可能形成排除效果）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":42,"category":"就業服務法","difficulty":"陷阱","question":"廣告寫『限未婚』，公司主張只是希望排班彈性，下列何者正確？","options":[{"key":"A","text":"合法，排班彈性是需求"},{"key":"B","text":"不合法，婚姻屬禁止歧視因素"},{"key":"C","text":"合法，只要沒有明寫年齡"},{"key":"D","text":"視職務薪資"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以婚姻等因素歧視求職人或員工）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":43,"category":"就業服務法","difficulty":"陷阱","question":"公司未收保證金，但要求員工交存摺與印章代管，下列何者正確？","options":[{"key":"A","text":"合法，沒有收錢就不違法"},{"key":"B","text":"不合法，可能屬扣留財物或不當要求資料"},{"key":"C","text":"合法，只要有保管櫃"},{"key":"D","text":"視員工是否簽名"}],"answer":"B","explanation":"就業服務法第5條第2項第2款、第3款（不得要求非就業所需隱私資料或扣留財物）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":44,"category":"就業服務法","difficulty":"陷阱","question":"職缺寫『限本地人』，公司表示只是希望交通方便，下列何者正確？","options":[{"key":"A","text":"合法，交通方便合理"},{"key":"B","text":"不合法，可能涉及出生地或籍貫歧視"},{"key":"C","text":"合法，只要未寫縣市"},{"key":"D","text":"視通勤距離"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以籍貫、出生地等因素歧視）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":45,"category":"就業服務法","difficulty":"陷阱","question":"面試時問『家人是否反對你工作』並作為錄取依據，下列何者正確？","options":[{"key":"A","text":"合法，能評估穩定度"},{"key":"B","text":"可能違法，與工作無關且可能涉及隱私或歧視"},{"key":"C","text":"合法，只是聊天"},{"key":"D","text":"視求職者是否介意"}],"answer":"B","explanation":"就業服務法第5條第2項第2款（不得要求非屬就業所需之隱私資料）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":46,"category":"就業服務法","difficulty":"陷阱","question":"公司徵才寫『無經驗可』，錄取後才說必須自費上課才能上工，下列何者正確？","options":[{"key":"A","text":"合法，教育成本求職者負擔"},{"key":"B","text":"可能違法，若招募資訊不實或收取不當費用會有風險"},{"key":"C","text":"合法，只要課程有用"},{"key":"D","text":"視課程價格"}],"answer":"B","explanation":"就業服務法第5條第2項第1款、第3款（不得不實廣告或收取保證金、扣留財物）","realFine":"6萬～150萬元（依違反態樣適用第65條或第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":47,"category":"就業服務法","difficulty":"陷阱","question":"公司說『限男性』但補充女性也可投遞，只是不會錄取，下列何者正確？","options":[{"key":"A","text":"合法，仍讓女性投遞"},{"key":"B","text":"不合法，實際錄用標準仍涉及性別歧視"},{"key":"C","text":"合法，未拒收履歷"},{"key":"D","text":"視招募平台"}],"answer":"B","explanation":"就業服務法第5條第1項（不得以性別對求職人為歧視）","realFine":"30萬～150萬元（依就業服務法第65條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":48,"category":"就業服務法","difficulty":"陷阱","question":"公司未揭示32,000元職缺薪資，但面試最後才口頭告知，下列何者正確？","options":[{"key":"A","text":"一定合法，面試有告知即可"},{"key":"B","text":"仍有風險，法規要求公開揭示或告知薪資範圍，應於招募過程明確提供"},{"key":"C","text":"一定不罰，沒人問就不用講"},{"key":"D","text":"視求職者是否錄取"}],"answer":"B","explanation":"就業服務法第5條第2項第6款（未達4萬元職缺應公開揭示或告知薪資範圍）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":49,"category":"就業服務法","difficulty":"陷阱","question":"求職者同意公司暫押身分證，公司因此主張合法，下列何者正確？","options":[{"key":"A","text":"合法，有同意就可以"},{"key":"B","text":"不合法，留置身分證仍屬高度違規風險"},{"key":"C","text":"合法，只要當天歸還"},{"key":"D","text":"視保管原因"}],"answer":"B","explanation":"就業服務法第5條第2項第2款（不得違反求職人或員工意思留置身分證等證明文件；實務上留置正本風險極高）","realFine":"6萬～30萬元（依就業服務法第67條）","penaltyText":"6萬","penalty":60000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":50,"category":"就業服務法","difficulty":"陷阱","question":"人力顧問將候選人資料匿名化後，用於內部教育案例，下列何者較正確？","options":[{"key":"A","text":"通常較可行，但仍應避免可識別個資外流"},{"key":"B","text":"一定違法，任何資料不可使用"},{"key":"C","text":"一定合法，匿名即無風險"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"就業服務法第9條（資料除推介就業必要外不得公開；匿名化仍應避免可識別與外流）","realFine":"3萬～15萬元（若違反資料保密，依就業服務法第68條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0090001"},{"id":1,"category":"勞工保險條例","difficulty":"基礎","question":"符合強制投保資格之員工到職，公司應何時辦理勞保加保？","options":[{"key":"A","text":"到職當日列表通知保險人"},{"key":"B","text":"試用期滿後"},{"key":"C","text":"工作滿7天後"},{"key":"D","text":"員工要求才加保"}],"answer":"A","explanation":"勞工保險條例第11條（符合第6條規定之勞工，到職當日應列表通知保險人）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":2,"category":"勞工保險條例","difficulty":"基礎","question":"員工試用期內，公司主張可暫不加保，下列何者正確？","options":[{"key":"A","text":"合法，試用期不算員工"},{"key":"B","text":"不合法，符合資格者到職即應加保"},{"key":"C","text":"合法，滿三個月再保"},{"key":"D","text":"視員工是否通過試用"}],"answer":"B","explanation":"勞工保險條例第6條、第11條（符合強制投保資格者，到職當日應辦理投保通知）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":3,"category":"勞工保險條例","difficulty":"基礎","question":"投保單位應備置何種資料供查核？","options":[{"key":"A","text":"僱用員工或會員名冊"},{"key":"B","text":"主管私人筆記即可"},{"key":"C","text":"僅需口頭說明"},{"key":"D","text":"不用準備任何資料"}],"answer":"A","explanation":"勞工保險條例第10條（投保單位應辦理投保手續並備僱用員工或會員名冊）","realFine":"依法可被查核，違反投保或申報義務時依第72條處罰","penaltyText":"以4倍保險費估算","penalty":4,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":4,"category":"勞工保險條例","difficulty":"基礎","question":"員工離職時，公司應於何時通知退保？","options":[{"key":"A","text":"離職當日"},{"key":"B","text":"月底統一處理"},{"key":"C","text":"下次發薪日"},{"key":"D","text":"員工催促時"}],"answer":"A","explanation":"勞工保險條例第11條（離職當日應列表通知保險人）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":5,"category":"勞工保險條例","difficulty":"基礎","question":"月投保薪資應依何者申報？","options":[{"key":"A","text":"被保險人月薪資總額依投保薪資分級表申報"},{"key":"B","text":"公司想降低成本的級距"},{"key":"C","text":"一律最低級距"},{"key":"D","text":"員工自行決定"}],"answer":"A","explanation":"勞工保險條例第14條（月投保薪資係按被保險人月薪資總額依投保薪資分級表申報）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":6,"category":"勞工保險條例","difficulty":"基礎","question":"公司將月薪45,000元員工以最低級距投保，下列何者正確？","options":[{"key":"A","text":"合法，可節省成本"},{"key":"B","text":"不合法，屬投保薪資不實或低報風險"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第14條、第14-1條（投保薪資應依實際薪資；申報不實得逕行調整）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":7,"category":"勞工保險條例","difficulty":"基礎","question":"員工薪資在2月至7月調整，公司應於何時通知調整投保薪資？","options":[{"key":"A","text":"當年8月底前"},{"key":"B","text":"當年12月底前"},{"key":"C","text":"隔年2月底前"},{"key":"D","text":"不用通知"}],"answer":"A","explanation":"勞工保險條例第14條（薪資於當年2月至7月調整者，應於當年8月底前通知保險人）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":8,"category":"勞工保險條例","difficulty":"基礎","question":"員工薪資在8月至次年1月調整，公司應於何時通知調整投保薪資？","options":[{"key":"A","text":"次年2月底前"},{"key":"B","text":"當年8月底前"},{"key":"C","text":"離職時再調"},{"key":"D","text":"不用通知"}],"answer":"A","explanation":"勞工保險條例第14條（薪資於當年8月至次年1月調整者，應於次年2月底前通知保險人）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":9,"category":"勞工保險條例","difficulty":"基礎","question":"投保單位申報薪資不實，保險人可以如何處理？","options":[{"key":"A","text":"逕行調整投保薪資並通知投保單位"},{"key":"B","text":"只能口頭勸導"},{"key":"C","text":"完全不能調整"},{"key":"D","text":"要求員工自行處理"}],"answer":"A","explanation":"勞工保險條例第14-1條（申報投保薪資不實者，保險人得按同業相當等級逕行調整）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":10,"category":"勞工保險條例","difficulty":"基礎","question":"勞工保險普通事故保險包括何種給付？","options":[{"key":"A","text":"生育、傷病、失能、老年、死亡"},{"key":"B","text":"失業、長照、退休金"},{"key":"C","text":"教育、租屋、交通"},{"key":"D","text":"年終、績效、三節"}],"answer":"A","explanation":"勞工保險條例第2條（普通事故保險分生育、傷病、失能、老年及死亡五種給付）","realFine":"不屬直接裁罰題；若涉及未加保造成給付損失，依第72條並負賠償責任","penaltyText":"以4倍保險費估算","penalty":4,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":11,"category":"勞工保險條例","difficulty":"基礎","question":"勞工保險職業災害保險包括何種給付？","options":[{"key":"A","text":"傷病、醫療、失能、死亡"},{"key":"B","text":"年終、獎金、分紅"},{"key":"C","text":"育嬰、特休、補休"},{"key":"D","text":"交通、住宿、伙食"}],"answer":"A","explanation":"勞工保險條例第2條（職業災害保險分傷病、醫療、失能及死亡四種給付）","realFine":"不屬直接裁罰題；若未加保造成損失，依第72條處罰並賠償","penaltyText":"以4倍保險費估算","penalty":4,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":12,"category":"勞工保險條例","difficulty":"基礎","question":"公司未為員工加保，員工發生保險事故受損，下列何者正確？","options":[{"key":"A","text":"公司只要補保即可"},{"key":"B","text":"投保單位除受罰外，應賠償勞工所受損失"},{"key":"C","text":"員工自行負擔"},{"key":"D","text":"勞保局全額吸收"}],"answer":"B","explanation":"勞工保險條例第72條（未依法投保致勞工受損，應由投保單位依給付標準賠償）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":13,"category":"勞工保險條例","difficulty":"基礎","question":"員工每日工時很短，若仍符合強制投保資格，公司可否完全不加保？","options":[{"key":"A","text":"不可以，仍應依資格判斷並辦理投保"},{"key":"B","text":"可以，時數少不用保"},{"key":"C","text":"可以，領現金不用保"},{"key":"D","text":"視主管"}],"answer":"A","explanation":"勞工保險條例第6條、第11條（符合第6條強制投保資格者，投保單位應依法辦理投保通知）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":14,"category":"勞工保險條例","difficulty":"基礎","question":"公司以『員工不想扣勞保費』為由不加保，下列何者正確？","options":[{"key":"A","text":"合法，尊重員工意願"},{"key":"B","text":"不合法，強制投保不因個人放棄而免除"},{"key":"C","text":"合法，只要簽切結"},{"key":"D","text":"視薪資高低"}],"answer":"B","explanation":"勞工保險條例第6條、第11條（符合資格之勞工應依法加保）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":15,"category":"勞工保險條例","difficulty":"基礎","question":"公司以錯誤級距高報投保薪資，後續發現與實際薪資不符，下列何者較正確？","options":[{"key":"A","text":"應依實際薪資及分級表調整"},{"key":"B","text":"高報永遠沒問題"},{"key":"C","text":"員工可自由選級距"},{"key":"D","text":"不需通知保險人"}],"answer":"A","explanation":"勞工保險條例第14條、第14-1條（投保薪資應依實際薪資；不符時應以實際薪資為準）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":16,"category":"勞工保險條例","difficulty":"基礎","question":"員工離職後，公司未辦理退保並持續申報，下列何者正確？","options":[{"key":"A","text":"合法，多保較安全"},{"key":"B","text":"不合法，離職當日應通知保險人"},{"key":"C","text":"合法，只要員工同意"},{"key":"D","text":"視會計作業"}],"answer":"B","explanation":"勞工保險條例第11條（離職當日應列表通知保險人）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":17,"category":"勞工保險條例","difficulty":"基礎","question":"投保單位員工名冊、出勤與薪資帳冊應保存多久？","options":[{"key":"A","text":"1年"},{"key":"B","text":"3年"},{"key":"C","text":"5年"},{"key":"D","text":"永久"}],"answer":"C","explanation":"勞工保險條例第10條（員工或會員名冊、出勤工作紀錄及薪資帳冊，應自離職等日起保存5年）","realFine":"依法可被查核；違反投保或申報義務時依第72條處罰","penaltyText":"以4倍保險費估算","penalty":4,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":18,"category":"勞工保險條例","difficulty":"基礎","question":"公司未依規定為員工加保，最主要風險為何？","options":[{"key":"A","text":"只需補繳，無其他責任"},{"key":"B","text":"可能遭4倍罰鍰，且需賠償員工因未加保所受損失"},{"key":"C","text":"只會被口頭提醒"},{"key":"D","text":"完全沒有風險"}],"answer":"B","explanation":"勞工保險條例第72條（未加保處4倍罰鍰，並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":19,"category":"勞工保險條例","difficulty":"基礎","question":"公司低報投保薪資，造成員工給付短少，下列何者正確？","options":[{"key":"A","text":"公司不用負責"},{"key":"B","text":"公司可能遭罰並須賠償員工所受損失"},{"key":"C","text":"只要員工同意就合法"},{"key":"D","text":"勞保局自行補足"}],"answer":"B","explanation":"勞工保險條例第72條（投保薪資申報不實者處罰；致勞工受損應賠償）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":20,"category":"勞工保險條例","difficulty":"基礎","question":"公司依員工實際月薪總額與分級表申報投保薪資，下列何者正確？","options":[{"key":"A","text":"合法，符合申報原則"},{"key":"B","text":"不合法，一律最低級距"},{"key":"C","text":"不合法，員工要自行申報"},{"key":"D","text":"視公司成本"}],"answer":"A","explanation":"勞工保險條例第14條（月投保薪資依月薪資總額及分級表申報）","realFine":"若未覈實申報，依第72條處4倍罰鍰","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":21,"category":"勞工保險條例","difficulty":"情境","question":"新人今天報到，主管說先觀察3天再決定是否加保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":22,"category":"勞工保險條例","difficulty":"情境","question":"暑期工讀生到職，公司認為只是短期不用加保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":23,"category":"勞工保險條例","difficulty":"情境","question":"派遣員工已由派遣公司聘僱，現場主管要求先上工後加保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":24,"category":"勞工保險條例","difficulty":"情境","question":"員工轉任月薪制後薪資調升，公司未調整投保級距，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":25,"category":"勞工保險條例","difficulty":"情境","question":"員工離職後公司因行政疏忽一個月後才辦理退保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":26,"category":"勞工保險條例","difficulty":"情境","question":"員工月薪含固定津貼，公司投保時只用底薪申報，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":27,"category":"勞工保險條例","difficulty":"情境","question":"員工發生傷病給付時，才發現公司長期低報投保薪資，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":28,"category":"勞工保險條例","difficulty":"情境","question":"公司因月底作業方便，所有新人統一月底加保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":29,"category":"勞工保險條例","difficulty":"情境","question":"公司以日領方式發薪，認為日領人員不需投保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":30,"category":"勞工保險條例","difficulty":"情境","question":"公司已建立到離職當日加退保SOP並保存資料5年，下列何者正確？","options":[{"key":"A","text":"合法，較符合勞保投保與資料保存要求"},{"key":"B","text":"不合法，所有資料都不用保存"},{"key":"C","text":"不合法，加退保不得當日辦理"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":31,"category":"勞工保險條例","difficulty":"情境","question":"員工要求自願不加保，改領現金補貼，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":32,"category":"勞工保險條例","difficulty":"情境","question":"員工薪資調整落在9月，公司預計隔年2月底前通知，下列何者正確？","options":[{"key":"A","text":"合法，較符合勞保投保與資料保存要求"},{"key":"B","text":"不合法，所有資料都不用保存"},{"key":"C","text":"不合法，加退保不得當日辦理"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":33,"category":"勞工保險條例","difficulty":"情境","question":"公司被查核時，能提供員工名冊、出勤紀錄與薪資帳冊，下列何者正確？","options":[{"key":"A","text":"合法，較符合勞保投保與資料保存要求"},{"key":"B","text":"不合法，所有資料都不用保存"},{"key":"C","text":"不合法，加退保不得當日辦理"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":34,"category":"勞工保險條例","difficulty":"情境","question":"員工投保薪資經保險人逕行調整後，公司仍未檢討實際薪資，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":35,"category":"勞工保險條例","difficulty":"情境","question":"員工離職當日公司即辦理退保通知，下列何者正確？","options":[{"key":"A","text":"合法，較符合勞保投保與資料保存要求"},{"key":"B","text":"不合法，所有資料都不用保存"},{"key":"C","text":"不合法，加退保不得當日辦理"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":36,"category":"勞工保險條例","difficulty":"情境","question":"員工到職當日公司即辦理加保通知，下列何者正確？","options":[{"key":"A","text":"合法，較符合勞保投保與資料保存要求"},{"key":"B","text":"不合法，所有資料都不用保存"},{"key":"C","text":"不合法，加退保不得當日辦理"},{"key":"D","text":"視主管心情"}],"answer":"A","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":37,"category":"勞工保險條例","difficulty":"情境","question":"公司把全體員工一律用同一最低級距投保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":38,"category":"勞工保險條例","difficulty":"情境","question":"員工兼任兩份工作，公司認為已有其他公司投保所以本職不用處理，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":39,"category":"勞工保險條例","difficulty":"情境","question":"員工未滿65歲且受僱工作，公司未依資格辦理加保，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":40,"category":"勞工保險條例","difficulty":"情境","question":"公司低報投保薪資，後來主張員工曾簽同意書，下列何者正確？","options":[{"key":"A","text":"合法，公司可自行決定投保時點"},{"key":"B","text":"不合法，應依法覈實申報加保、退保或投保薪資"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視公司成本"}],"answer":"B","explanation":"勞工保險條例第10條、第11條、第14條、第14-1條及第72條（投保單位應辦理投保、到離職當日通知、覈實申報投保薪資並保存相關資料；未依法投保或低報依第...","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":41,"category":"勞工保險條例","difficulty":"陷阱","question":"試用期不加保，只要轉正後補辦就可以，下列何者正確？","options":[{"key":"A","text":"正確，這是常見合法作法"},{"key":"B","text":"錯誤，仍應依勞工保險條例辦理投保與覈實申報"},{"key":"C","text":"正確，只要員工簽名即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第6條、第10條、第11條、第14條、第14-1條及第72條（符合資格者應投保、覈實申報；未加保或低報可能受4倍罰鍰並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":47,"category":"勞工保險條例","difficulty":"陷阱","question":"離職未退保是多給保障，所以一定合法，下列何者正確？","options":[{"key":"A","text":"正確，這是常見合法作法"},{"key":"B","text":"錯誤，仍應依勞工保險條例辦理投保與覈實申報"},{"key":"C","text":"正確，只要員工簽名即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第6條、第10條、第11條、第14條、第14-1條及第72條（符合資格者應投保、覈實申報；未加保或低報可能受4倍罰鍰並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":48,"category":"勞工保險條例","difficulty":"陷阱","question":"只要沒有發生事故，未加保就不會有問題，下列何者正確？","options":[{"key":"A","text":"正確，這是常見合法作法"},{"key":"B","text":"錯誤，仍應依勞工保險條例辦理投保與覈實申報"},{"key":"C","text":"正確，只要員工簽名即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第6條、第10條、第11條、第14條、第14-1條及第72條（符合資格者應投保、覈實申報；未加保或低報可能受4倍罰鍰並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":49,"category":"勞工保險條例","difficulty":"陷阱","question":"公司可用員工實領薪資扣除津貼後申報投保薪資，下列何者正確？","options":[{"key":"A","text":"正確，這是常見合法作法"},{"key":"B","text":"錯誤，仍應依勞工保險條例辦理投保與覈實申報"},{"key":"C","text":"正確，只要員工簽名即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第6條、第10條、第11條、第14條、第14-1條及第72條（符合資格者應投保、覈實申報；未加保或低報可能受4倍罰鍰並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":50,"category":"勞工保險條例","difficulty":"陷阱","question":"保險人調整投保薪資後，公司可以完全不理會，下列何者正確？","options":[{"key":"A","text":"正確，這是常見合法作法"},{"key":"B","text":"錯誤，仍應依勞工保險條例辦理投保與覈實申報"},{"key":"C","text":"正確，只要員工簽名即可"},{"key":"D","text":"視公司規模"}],"answer":"B","explanation":"勞工保險條例第6條、第10條、第11條、第14條、第14-1條及第72條（符合資格者應投保、覈實申報；未加保或低報可能受4倍罰鍰並負賠償責任）","realFine":"按應負擔保險費金額處4倍罰鍰或按短報保險費差額處4倍罰鍰（依勞工保險條例第72條）","penaltyText":"3萬","penalty":30000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014980"},{"id":1,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主使勞工從事工作，應採取必要預防設備或措施，使勞工免於職業災害，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第5條（雇主使勞工從事工作，應採取必要預防設備或措施，使勞工免於職業災害）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":2,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主對防止機械、設備或器具危害，應有必要安全衛生設備及措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第1項（雇主對防止機械、設備或器具危害，應有必要安全衛生設備及措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":3,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主對防止墜落、物體飛落或崩塌危害，應有必要安全衛生設備及措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第1項（雇主對防止墜落、物體飛落或崩塌危害，應有必要安全衛生設備及措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":4,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主對防止化學品、粉塵、缺氧等危害，應有必要安全衛生設備及措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第1項（雇主對防止化學品、粉塵、缺氧等危害，應有必要安全衛生設備及措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":5,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主對防止高溫、低溫、噪音、振動等危害，應有必要安全衛生設備及措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第1項（雇主對防止高溫、低溫、噪音、振動等危害，應有必要安全衛生設備及措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":6,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主應妥為規劃並採取異常工作負荷促發疾病之預防措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第2項（雇主應妥為規劃並採取異常工作負荷促發疾病之預防措施）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":7,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主應妥為規劃並採取職場不法侵害預防，並建立申訴、調查及處理程序，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第6條第2項（雇主應妥為規劃並採取職場不法侵害預防，並建立申訴、調查及處理程序）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":8,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主對勞工應施以從事工作及預防災變所必要之安全衛生教育訓練，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第32條（雇主對勞工應施以從事工作及預防災變所必要之安全衛生教育訓練）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":9,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主應宣導本法及有關安全衛生規定，使勞工周知，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第33條（雇主應宣導本法及有關安全衛生規定，使勞工周知）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":10,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主應會同勞工代表訂定安全衛生工作守則，報備並公告實施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第34條（雇主應會同勞工代表訂定安全衛生工作守則，報備並公告實施）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":11,"category":"職業安全衛生法","difficulty":"基礎","question":"工作場所發生職業災害時，雇主應即採取急救、搶救等必要措施，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第37條（工作場所發生職業災害時，雇主應即採取急救、搶救等必要措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":12,"category":"職業安全衛生法","difficulty":"基礎","question":"發生死亡、三人以上受災、或一人以上需住院治療等職災，應於8小時內通報勞動檢查機構，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第37條（發生死亡、三人以上受災、或一人以上需住院治療等職災，應於8小時內通報勞動檢查機構）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":13,"category":"職業安全衛生法","difficulty":"基礎","question":"發生應通報職災後，除必要急救搶救外，非經許可不得移動或破壞現場，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第37條（發生應通報職災後，除必要急救搶救外，非經許可不得移動或破壞現場）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":14,"category":"職業安全衛生法","difficulty":"基礎","question":"工作者發現違反安全衛生規定、疑似職業病或身心遭受侵害，得向雇主或主管機關申訴，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第39條（工作者發現違反安全衛生規定、疑似職業病或身心遭受侵害，得向雇主或主管機關申訴）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":15,"category":"職業安全衛生法","difficulty":"基礎","question":"雇主不得因工作者提出職安申訴或協助申訴而為不利處分，下列何者正確？","options":[{"key":"A","text":"正確，雇主有相關職安義務"},{"key":"B","text":"錯誤，職安只看員工個人小心"},{"key":"C","text":"錯誤，只有大型公司適用"},{"key":"D","text":"視員工是否同意"}],"answer":"A","explanation":"職業安全衛生法第39條（雇主不得因工作者提出職安申訴或協助申訴而為不利處分）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":16,"category":"職業安全衛生法","difficulty":"基礎","question":"勞動檢查機構可對事業單位勞動場所實施檢查，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第36條（勞動檢查機構可對事業單位勞動場所實施檢查）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":17,"category":"職業安全衛生法","difficulty":"基礎","question":"檢查發現不合規定且屆期未改善或有災害之虞，得通知部分或全部停工，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第36條（檢查發現不合規定且屆期未改善或有災害之虞，得通知部分或全部停工）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":18,"category":"職業安全衛生法","difficulty":"基礎","question":"停工期間，勞工工資應由雇主照給，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第36條（停工期間，勞工工資應由雇主照給）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":19,"category":"職業安全衛生法","difficulty":"基礎","question":"勞工對必要之安全衛生教育訓練有接受義務，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第32條（勞工對必要之安全衛生教育訓練有接受義務）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":20,"category":"職業安全衛生法","difficulty":"基礎","question":"安全衛生工作守則公告後，勞工應切實遵行，下列何者正確？","options":[{"key":"A","text":"合法或正確，符合職安法要求"},{"key":"B","text":"不合法，雇主完全無義務"},{"key":"C","text":"合法但不用紀錄"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"職業安全衛生法第34條（安全衛生工作守則公告後，勞工應切實遵行）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":21,"category":"職業安全衛生法","difficulty":"情境","question":"倉庫高處作業未設護欄，主管只提醒員工小心，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應採取防止墜落之必要安全措施"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第1項（不合法，應採取防止墜落之必要安全措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":22,"category":"職業安全衛生法","difficulty":"情境","question":"員工操作機械前，公司已提供防護裝置與安全教育訓練，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合機械危害防止與教育訓練要求"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條（合法，符合機械危害防止與教育訓練要求）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":23,"category":"職業安全衛生法","difficulty":"情境","question":"現場化學品未標示、未告知危害，員工直接使用，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應採取化學品危害防止與告知訓練措施"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條（不合法，應採取化學品危害防止與告知訓練措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":24,"category":"職業安全衛生法","difficulty":"情境","question":"物流現場搬運作業，公司安排教育訓練並提供搬運輔具，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合預防職災之方向"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第5條、第6條、第32條（合法，符合預防職災之方向）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":25,"category":"職業安全衛生法","difficulty":"情境","question":"員工發生需住院治療職災，公司未於8小時內通報，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，符合通報要件者應於8小時內通報"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第37條（不合法，符合通報要件者應於8小時內通報）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":26,"category":"職業安全衛生法","difficulty":"情境","question":"員工手部受傷，公司立即急救、調查並作成紀錄，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合職災即時處理與調查紀錄要求"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第37條（合法，符合職災即時處理與調查紀錄要求）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":27,"category":"職業安全衛生法","difficulty":"情境","question":"主管要求員工移動職災現場物品，且非急救必要，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應通報職災現場非經許可不得移動或破壞"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第37條（不合法，應通報職災現場非經許可不得移動或破壞）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":28,"category":"職業安全衛生法","difficulty":"情境","question":"勞檢通知限期改善通道堆置雜物，公司屆期未改善，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，屆期未改善可能受罰或停工"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第36條、第45條（不合法，屆期未改善可能受罰或停工）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":29,"category":"職業安全衛生法","difficulty":"情境","question":"夜班長工時職缺，公司完全未評估異常工作負荷風險，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應規劃異常工作負荷促發疾病預防措施"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第2項（不合法，應規劃異常工作負荷促發疾病預防措施）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":30,"category":"職業安全衛生法","difficulty":"情境","question":"員工申訴遭主管言語暴力，公司建立申訴調查處理程序，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合職場不法侵害預防方向"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第2項（合法，符合職場不法侵害預防方向）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":31,"category":"職業安全衛生法","difficulty":"情境","question":"新人未受安全衛生教育訓練即操作危險機台，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，雇主應施以必要安全衛生教育訓練"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第32條（不合法，雇主應施以必要安全衛生教育訓練）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":32,"category":"職業安全衛生法","difficulty":"情境","question":"公司拒絕勞動檢查人員進入工作場所檢查，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，規避、妨礙或拒絕檢查可受罰"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第43條（不合法，規避、妨礙或拒絕檢查可受罰）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":33,"category":"職業安全衛生法","difficulty":"情境","question":"高溫作業現場，公司提供通風、飲水與休息安排，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，屬高溫危害預防措施"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第1項（合法，屬高溫危害預防措施）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":34,"category":"職業安全衛生法","difficulty":"情境","question":"地板濕滑未設警示，員工滑倒受傷，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應防止通道、地板等引起之危害"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第1項（不合法，應防止通道、地板等引起之危害）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":35,"category":"職業安全衛生法","difficulty":"情境","question":"雇主制定安全衛生工作守則並公告，勞工也依規遵行，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合工作守則制度方向"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第34條（合法，符合工作守則制度方向）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":36,"category":"職業安全衛生法","difficulty":"情境","question":"職災發生後，公司只私下慰問，不調查、不紀錄，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應調查、分析並作成紀錄"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第37條（不合法，應調查、分析並作成紀錄）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":37,"category":"職業安全衛生法","difficulty":"情境","question":"工作場所粉塵明顯，公司未提供防護具或通風設備，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，應防止粉塵等危害"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條第1項（不合法，應防止粉塵等危害）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":38,"category":"職業安全衛生法","difficulty":"情境","question":"雇主因勞工提出職安申訴，將其減薪並調離原職，下列何者正確？","options":[{"key":"A","text":"合法，只要員工自己小心"},{"key":"B","text":"不合法，職安申訴不得受不利處分"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第39條（不合法，職安申訴不得受不利處分）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":39,"category":"職業安全衛生法","difficulty":"情境","question":"工廠設有安全標示、動線及教育訓練紀錄，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合安全衛生管理方向"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第33條（合法，符合安全衛生管理方向）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":40,"category":"職業安全衛生法","difficulty":"情境","question":"發生三人以上受傷事故，公司於8小時內完成通報，下列何者正確？","options":[{"key":"A","text":"合法，符合法定職安義務"},{"key":"B","text":"合法，符合重大職災通報要求"},{"key":"C","text":"合法，公司可用內規排除職安義務"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"職業安全衛生法第37條（合法，符合重大職災通報要求）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":41,"category":"職業安全衛生法","difficulty":"陷阱","question":"員工自己沒注意跌倒，公司一定沒有責任，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，仍需檢視雇主是否已採取必要安全衛生措施"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":42,"category":"職業安全衛生法","difficulty":"陷阱","question":"只要發安全帽，就一定符合所有墜落防護義務，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，仍需依實際作業採取護欄、安全帶、作業平台等必要措施"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":45,"category":"職業安全衛生法","difficulty":"陷阱","question":"勞檢來了，公司可以要求改天再查，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，規避、妨礙或拒絕檢查有裁罰風險"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":46,"category":"職業安全衛生法","difficulty":"陷阱","question":"安全教育訓練只要老員工口頭帶一下即可，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，應施以必要安全衛生教育訓練並依規辦理"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":47,"category":"職業安全衛生法","difficulty":"陷阱","question":"員工提出職安申訴後，公司可以調職避免影響團隊氣氛，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，不得因申訴而為不利處分"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":48,"category":"職業安全衛生法","difficulty":"陷阱","question":"現場沒有大型機械，就不需要職安管理，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，職安風險包含通道、地板、照明、溫度、不法侵害等多種危害"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":49,"category":"職業安全衛生法","difficulty":"陷阱","question":"職災現場為了恢復營運，可以先清掉再說，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，除必要急救搶救外，非經許可不得移動或破壞現場"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"5萬～300萬元（依職業安全衛生法第43條）","penaltyText":"5萬","penalty":50000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":50,"category":"職業安全衛生法","difficulty":"陷阱","question":"派遣員工在要派現場工作，要派現場安全就完全與現場管理無關，下列何者正確？","options":[{"key":"A","text":"正確，員工個人負全部責任"},{"key":"B","text":"錯誤，實際工作場所仍須落實安全衛生管理與必要措施"},{"key":"C","text":"正確，只要公司內規有寫"},{"key":"D","text":"視公司文化"}],"answer":"B","explanation":"職業安全衛生法第6條、第32條、第37條、第39條及第43條/第45條（雇主負有安全衛生措施、教育訓練、通報與不得不利處分等義務）","realFine":"3萬～75萬元（依職業安全衛生法第45條）","penaltyText":"3萬","penalty":30000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001"},{"id":1,"category":"性別平等工作法","difficulty":"基礎","question":"雇主招募時，不得因求職者性別而差別待遇，下列何者正確？","options":[{"key":"A","text":"正確，招募不得因性別歧視"},{"key":"B","text":"錯誤，公司可自由指定性別"},{"key":"C","text":"錯誤，只保障正式員工"},{"key":"D","text":"視主管喜好"}],"answer":"A","explanation":"性別平等工作法第7條（雇主對求職者或受僱者之招募、甄試、進用等，不得因性別或性傾向而有差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":2,"category":"性別平等工作法","difficulty":"基礎","question":"雇主在教育訓練機會上，不得因性別而差別待遇，下列何者正確？","options":[{"key":"A","text":"正確，訓練福利亦受保障"},{"key":"B","text":"錯誤，訓練不屬工作權"},{"key":"C","text":"錯誤，只有薪資才受保障"},{"key":"D","text":"視公司預算"}],"answer":"A","explanation":"性別平等工作法第8條（雇主為受僱者舉辦或提供教育、訓練或其他類似活動，不得因性別或性傾向差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":3,"category":"性別平等工作法","difficulty":"基礎","question":"雇主提供福利措施，不得因性別而差別待遇，下列何者正確？","options":[{"key":"A","text":"正確，福利不得性別歧視"},{"key":"B","text":"錯誤，福利可自行排除特定性別"},{"key":"C","text":"錯誤，只有底薪不能歧視"},{"key":"D","text":"視員工年資"}],"answer":"A","explanation":"性別平等工作法第9條（雇主為受僱者舉辦或提供福利措施，不得因性別或性傾向差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":4,"category":"性別平等工作法","difficulty":"基礎","question":"同工同酬方面，雇主不得因性別或性傾向而有薪資差別待遇，下列何者正確？","options":[{"key":"A","text":"正確，薪資不得因性別或性傾向差別待遇"},{"key":"B","text":"錯誤，薪資完全由公司決定"},{"key":"C","text":"錯誤，男女薪資可固定不同"},{"key":"D","text":"視部門主管"}],"answer":"A","explanation":"性別平等工作法第10條（雇主對受僱者薪資之給付，不得因性別或性傾向而有差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":5,"category":"性別平等工作法","difficulty":"基礎","question":"雇主不得因受僱者結婚、懷孕、分娩或育兒而終止契約，下列何者正確？","options":[{"key":"A","text":"正確，相關約定或處分可能無效"},{"key":"B","text":"錯誤，公司可用內規排除"},{"key":"C","text":"錯誤，懷孕可作為不續聘理由"},{"key":"D","text":"視職缺急迫程度"}],"answer":"A","explanation":"性別平等工作法第11條（雇主不得因受僱者結婚、懷孕、分娩或育兒等為解僱、退職或不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":6,"category":"性別平等工作法","difficulty":"基礎","question":"工作場所性騷擾事件，雇主是否負有防治義務？","options":[{"key":"A","text":"是，雇主應防治工作場所性騷擾"},{"key":"B","text":"否，完全由當事人自行處理"},{"key":"C","text":"否，只有刑事案件才處理"},{"key":"D","text":"視員工是否提告"}],"answer":"A","explanation":"性別平等工作法第13條（雇主應防治工作場所性騷擾，並採取立即有效之糾正及補救措施）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":7,"category":"性別平等工作法","difficulty":"基礎","question":"受僱者符合育嬰留職停薪要件時，雇主得否任意拒絕？","options":[{"key":"A","text":"不得任意拒絕"},{"key":"B","text":"可拒絕，育嬰留停是福利"},{"key":"C","text":"可要求員工離職"},{"key":"D","text":"視主管是否有人力"}],"answer":"A","explanation":"性別平等工作法第16條、第21條（受僱者符合要件申請育嬰留職停薪，雇主不得拒絕）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":8,"category":"性別平等工作法","difficulty":"基礎","question":"受僱者依法請家庭照顧假，雇主是否得拒絕？","options":[{"key":"A","text":"不得拒絕"},{"key":"B","text":"可拒絕，家庭事務與公司無關"},{"key":"C","text":"可改列曠職"},{"key":"D","text":"視員工績效"}],"answer":"A","explanation":"性別平等工作法第20條、第21條（家庭照顧假為依法請求之工作平等措施，雇主不得拒絕）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":9,"category":"性別平等工作法","difficulty":"基礎","question":"受僱者依法請生理假，雇主是否得拒絕？","options":[{"key":"A","text":"不得拒絕"},{"key":"B","text":"可要求診斷證明才給假"},{"key":"C","text":"可扣全勤且列缺勤懲處"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第14條、第21條（受僱者請生理假，雇主不得拒絕，且不得視為缺勤影響全勤、考績或為不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":10,"category":"性別平等工作法","difficulty":"基礎","question":"雇主不得因員工提出性平法申訴而予以解僱或調職，下列何者正確？","options":[{"key":"A","text":"正確，不得為不利處分"},{"key":"B","text":"錯誤，申訴後可調職避免衝突"},{"key":"C","text":"錯誤，只禁止解僱不禁止調職"},{"key":"D","text":"視主管需求"}],"answer":"A","explanation":"性別平等工作法第36條（雇主不得因受僱者提出申訴或協助申訴，而予以解僱、調職或其他不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":11,"category":"性別平等工作法","difficulty":"基礎","question":"要派單位使用派遣勞工時，在部分性平法規定下亦視為雇主，下列何者正確？","options":[{"key":"A","text":"正確，要派單位在特定條文下視為雇主"},{"key":"B","text":"錯誤，派遣勞工完全只與派遣公司有關"},{"key":"C","text":"錯誤，要派單位永遠無義務"},{"key":"D","text":"視派遣契約"}],"answer":"A","explanation":"性別平等工作法第3條（要派單位使用派遣勞工時，視為第8、9、12、13、18、19及36條規定之雇主）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":12,"category":"性別平等工作法","difficulty":"基礎","question":"實習生於實習期間遭受性騷擾，是否適用性別平等工作法？","options":[{"key":"A","text":"適用"},{"key":"B","text":"不適用，實習生不是員工"},{"key":"C","text":"只適用學校規定"},{"key":"D","text":"視實習薪資"}],"answer":"A","explanation":"性別平等工作法第2條（實習生於實習期間遭受性騷擾時，適用本法規定）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":13,"category":"性別平等工作法","difficulty":"基礎","question":"雇主對受僱者升遷，不得因性別或性傾向有差別待遇，下列何者正確？","options":[{"key":"A","text":"正確"},{"key":"B","text":"錯誤，升遷全由主管決定"},{"key":"C","text":"錯誤，只保障招募階段"},{"key":"D","text":"視公司文化"}],"answer":"A","explanation":"性別平等工作法第7條（配置、升遷、調職等不得因性別或性傾向有差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":14,"category":"性別平等工作法","difficulty":"基礎","question":"雇主對退休、資遣、離職及解僱，不得因性別或性傾向有差別待遇，下列何者正確？","options":[{"key":"A","text":"正確"},{"key":"B","text":"錯誤，只管錄取不管離職"},{"key":"C","text":"錯誤，只管薪資"},{"key":"D","text":"視員工年資"}],"answer":"A","explanation":"性別平等工作法第11條（退休、資遣、離職及解僱不得因性別或性傾向差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":15,"category":"性別平等工作法","difficulty":"基礎","question":"雇主若知悉性騷擾事件，應採取立即有效之糾正及補救措施，下列何者正確？","options":[{"key":"A","text":"正確"},{"key":"B","text":"錯誤，只要請當事人自己溝通"},{"key":"C","text":"錯誤，只有警察通知才處理"},{"key":"D","text":"視加害人職級"}],"answer":"A","explanation":"性別平等工作法第13條（知悉性騷擾時，應採取立即有效之糾正及補救措施）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":16,"category":"性別平等工作法","difficulty":"基礎","question":"雇主依法設置性騷擾申訴管道及處理機制，下列何者正確？","options":[{"key":"A","text":"合法且必要"},{"key":"B","text":"不合法，會鼓勵申訴"},{"key":"C","text":"可設可不設，完全任意"},{"key":"D","text":"只大型公司需要"}],"answer":"A","explanation":"性別平等工作法第13條（雇主應防治工作場所性騷擾並建立相關措施）","realFine":"1萬～10萬元（依性別平等工作法第38-1條）","penaltyText":"1萬","penalty":10000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":17,"category":"性別平等工作法","difficulty":"基礎","question":"育嬰留職停薪期滿後，復職原則為何？","options":[{"key":"A","text":"回復申請育嬰留職停薪時之原有工作"},{"key":"B","text":"一律降職"},{"key":"C","text":"一律重新面試"},{"key":"D","text":"由公司自由決定"}],"answer":"A","explanation":"性別平等工作法第3條、第17條（復職係指回復申請育嬰留職停薪時之原有工作，並依相關規定辦理）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":18,"category":"性別平等工作法","difficulty":"基礎","question":"受僱者請家庭照顧假，雇主不得視為缺勤而影響全勤獎金或考績，下列何者正確？","options":[{"key":"A","text":"正確"},{"key":"B","text":"錯誤，請假就是缺勤"},{"key":"C","text":"錯誤，只要有給假就可扣全勤"},{"key":"D","text":"視公司規章"}],"answer":"A","explanation":"性別平等工作法第21條（雇主不得因受僱者提出依法請求而視為缺勤或影響全勤、考績等不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":19,"category":"性別平等工作法","difficulty":"基礎","question":"受僱者請育嬰留職停薪，雇主不得因此作不利處分，下列何者正確？","options":[{"key":"A","text":"正確"},{"key":"B","text":"錯誤，可列入考核扣分"},{"key":"C","text":"錯誤，可視同離職"},{"key":"D","text":"視部門人力"}],"answer":"A","explanation":"性別平等工作法第21條（雇主不得因受僱者請求工作平等措施而拒絕或為不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":20,"category":"性別平等工作法","difficulty":"基礎","question":"雇主因求職者性傾向而拒絕錄用，下列何者正確？","options":[{"key":"A","text":"不合法，性傾向亦屬禁止歧視事項"},{"key":"B","text":"合法，屬公司文化"},{"key":"C","text":"合法，未公開即無風險"},{"key":"D","text":"視職務類型"}],"answer":"A","explanation":"性別平等工作法第7條（招募、進用不得因性別或性傾向有差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":21,"category":"性別平等工作法","difficulty":"情境","question":"公司面試時詢問女性求職者是否近期懷孕，並以此作為不錄用理由，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，可能涉及懷孕或性別歧視"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條、第11條（不合法，可能涉及懷孕或性別歧視）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":22,"category":"性別平等工作法","difficulty":"情境","question":"公司安排同職等男女員工同工同酬，依績效差異調薪，下列何者正確？","options":[{"key":"A","text":"合法，若差異基於績效與工作表現而非性別"},{"key":"B","text":"不合法，任何性平措施都不能處理"},{"key":"C","text":"不合法，必須拒絕所有申請"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第10條（合法，若差異基於績效與工作表現而非性別）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":23,"category":"性別平等工作法","difficulty":"情境","question":"主管收到性騷擾申訴後，要求申訴人自己忍耐不要影響團隊，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，雇主應採取立即有效糾正與補救措施"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第13條（不合法，雇主應採取立即有效糾正與補救措施）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":24,"category":"性別平等工作法","difficulty":"情境","question":"員工申請育嬰留職停薪，公司要求其先自願離職再說，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，符合要件申請育嬰留停不得任意拒絕或變相離職"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第16條、第21條（不合法，符合要件申請育嬰留停不得任意拒絕或變相離職）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":25,"category":"性別平等工作法","difficulty":"情境","question":"公司因員工申訴性騷擾，將其調離原職並降薪，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，不得因申訴而為不利處分"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第36條（不合法，不得因申訴而為不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":26,"category":"性別平等工作法","difficulty":"情境","question":"員工請生理假，公司准假但扣全勤獎金，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，不得因依法請假視為缺勤或影響全勤"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第14條、第21條（不合法，不得因依法請假視為缺勤或影響全勤）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":27,"category":"性別平等工作法","difficulty":"情境","question":"員工請家庭照顧假，公司依規准假並依法記錄，下列何者正確？","options":[{"key":"A","text":"合法，符合家庭照顧假制度"},{"key":"B","text":"不合法，任何性平措施都不能處理"},{"key":"C","text":"不合法，必須拒絕所有申請"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第20條、第21條（合法，符合家庭照顧假制度）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":28,"category":"性別平等工作法","difficulty":"情境","question":"公司只提供男性員工管理職培訓，女性不得報名，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，教育訓練不得因性別差別待遇"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第8條（不合法，教育訓練不得因性別差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":29,"category":"性別平等工作法","difficulty":"情境","question":"公司福利旅遊只限未婚女性參加，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，福利措施不得因性別或婚姻等造成差別待遇"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第9條及第11條精神（不合法，福利措施不得因性別或婚姻等造成差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":30,"category":"性別平等工作法","difficulty":"情境","question":"要派單位現場主管對派遣員工言語性騷擾，要派單位完全不處理，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，要派單位於特定性騷擾防治規定下視為雇主"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第3條、第13條（不合法，要派單位於特定性騷擾防治規定下視為雇主）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":31,"category":"性別平等工作法","difficulty":"情境","question":"公司建立性騷擾申訴信箱、調查程序與保密機制，下列何者正確？","options":[{"key":"A","text":"合法，符合防治與處理制度方向"},{"key":"B","text":"不合法，任何性平措施都不能處理"},{"key":"C","text":"不合法，必須拒絕所有申請"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第13條（合法，符合防治與處理制度方向）","realFine":"1萬～10萬元（依性別平等工作法第38-1條）","penaltyText":"1萬","penalty":10000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":32,"category":"性別平等工作法","difficulty":"情境","question":"員工育嬰留停期滿申請復職，公司在原職仍存在下拒絕復職，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，復職原則為回復原有工作"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第3條、第17條（不合法，復職原則為回復原有工作）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":33,"category":"性別平等工作法","difficulty":"情境","question":"公司因女性員工懷孕而取消升遷資格，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，不得因懷孕、性別等為不利待遇"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條、第11條（不合法，不得因懷孕、性別等為不利待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":34,"category":"性別平等工作法","difficulty":"情境","question":"公司對性騷擾被申訴人進行調查時，給予雙方陳述機會並保密，下列何者正確？","options":[{"key":"A","text":"合法，符合調查處理的基本方向"},{"key":"B","text":"不合法，任何性平措施都不能處理"},{"key":"C","text":"不合法，必須拒絕所有申請"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第13條、第32條之2（合法，符合調查處理的基本方向）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":35,"category":"性別平等工作法","difficulty":"情境","question":"主管被申訴性騷擾，公司為保護主管名譽直接結案，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，仍應依法調查及採取必要措施"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第13條（不合法，仍應依法調查及採取必要措施）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":36,"category":"性別平等工作法","difficulty":"情境","question":"雇主要求懷孕員工簽署自願離職書，否則不發年終，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，可能構成因懷孕而不利處分"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第11條（不合法，可能構成因懷孕而不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":37,"category":"性別平等工作法","difficulty":"情境","question":"公司錄取通知寫明不因性別、性傾向、懷孕與家庭照顧需求差別待遇，下列何者正確？","options":[{"key":"A","text":"合法，符合平等對待精神"},{"key":"B","text":"不合法，任何性平措施都不能處理"},{"key":"C","text":"不合法，必須拒絕所有申請"},{"key":"D","text":"視主管判斷"}],"answer":"A","explanation":"性別平等工作法第7條至第11條（合法，符合平等對待精神）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":38,"category":"性別平等工作法","difficulty":"情境","question":"公司拒絕男性員工申請育嬰留職停薪，理由是育兒主要是女性責任，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，育嬰留停不應因性別差別待遇"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第16條、第21條（不合法，育嬰留停不應因性別差別待遇）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":39,"category":"性別平等工作法","difficulty":"情境","question":"員工協助同事提出性騷擾申訴後被主管冷凍並排除會議，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，協助申訴亦不得受不利處分"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第36條（不合法，協助申訴亦不得受不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":40,"category":"性別平等工作法","difficulty":"情境","question":"公司僅因求職者性傾向不同而降低錄用薪資，下列何者正確？","options":[{"key":"A","text":"合法，符合公司管理權"},{"key":"B","text":"不合法，招募與薪資不得因性傾向差別待遇"},{"key":"C","text":"合法，只要員工同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條、第10條（不合法，招募與薪資不得因性傾向差別待遇）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":41,"category":"性別平等工作法","difficulty":"陷阱","question":"公司認為性騷擾只要沒有肢體接觸就不必處理，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，性騷擾可能包含言語、文字、圖像或其他方式"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":42,"category":"性別平等工作法","difficulty":"陷阱","question":"員工簽了自願離職書，公司就一定不會構成懷孕歧視，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，若實質上因懷孕或育兒而受迫離職，仍有違法風險"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":43,"category":"性別平等工作法","difficulty":"陷阱","question":"男性員工不能請育嬰留職停薪，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，符合要件者不因性別而排除"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":44,"category":"性別平等工作法","difficulty":"陷阱","question":"申訴人沒有錄音，雇主就可以不受理性騷擾申訴，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，雇主仍應依法受理、調查並採取必要措施"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":45,"category":"性別平等工作法","difficulty":"陷阱","question":"生理假可以准假但扣全勤，這樣就合法，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，不得因依法請假視為缺勤或影響全勤、考績"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":46,"category":"性別平等工作法","difficulty":"陷阱","question":"派遣員工在要派現場遭性騷擾，要派單位完全不用處理，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，要派單位在性騷擾防治等特定規定下視為雇主"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":47,"category":"性別平等工作法","difficulty":"陷阱","question":"主管被申訴性騷擾，因職級高所以由主管自行處理即可，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，雇主仍應建立並執行適當處理程序"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":48,"category":"性別平等工作法","difficulty":"陷阱","question":"員工提出性平申訴後，公司只要不解僱，調職就沒問題，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，調職或其他不利處分也受禁止"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～30萬元（依性別平等工作法第38條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":49,"category":"性別平等工作法","difficulty":"陷阱","question":"懷孕員工不能配合加班，公司即可直接資遣，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，不得因懷孕、分娩或育兒而為不利處分；若涉及資遣仍須合法事由與程序"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"30萬～150萬元（依性別平等工作法第38-1條）","penaltyText":"30萬","penalty":300000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":50,"category":"性別平等工作法","difficulty":"陷阱","question":"工作場所性騷擾若發生在公司聚餐，就一定與雇主無關，下列何者正確？","options":[{"key":"A","text":"正確，公司可自行決定是否處理"},{"key":"B","text":"錯誤，仍可能屬工作場所或職務關聯情境，雇主應評估並處理"},{"key":"C","text":"正確，只要當事人同意即可"},{"key":"D","text":"視主管判斷"}],"answer":"B","explanation":"性別平等工作法第7條至第13條、第16條、第20條、第21條、第36條（禁止性別差別待遇、雇主性騷擾防治義務、工作平等措施與不得不利處分）","realFine":"2萬～100萬元（依性別平等工作法第38-1條）","penaltyText":"2萬","penalty":20000,"source":"https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030014"},{"id":1,"category":"勞動基準法","difficulty":"基礎","question":"公司安排員工每日正常工時為8小時、每週40小時，下列何者正確？","options":[{"key":"A","text":"合法，符合正常工時上限"},{"key":"B","text":"不合法，每日只能工作6小時"},{"key":"C","text":"不合法，每週只能工作36小時"},{"key":"D","text":"視公司制度決定"}],"answer":"A","explanation":"勞基法第30條（正常工作時間每日不得超過8小時，每週不得超過40小時）","realFine":"2萬～100萬元（違反勞基法第30條第1項，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":2,"category":"勞動基準法","difficulty":"基礎","question":"公司規定員工每日正常工時9小時、未計加班，下列何者正確？","options":[{"key":"A","text":"合法，只要月薪有包含即可"},{"key":"B","text":"不合法，超過每日正常工時上限"},{"key":"C","text":"合法，員工同意即可"},{"key":"D","text":"視部門主管決定"}],"answer":"B","explanation":"勞基法第30條（正常工作時間每日不得超過8小時）","realFine":"2萬～100萬元（違反勞基法第30條第1項，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":3,"category":"勞動基準法","difficulty":"基礎","question":"公司讓員工每兩個月領一次薪資，下列何者正確？","options":[{"key":"A","text":"合法，只要勞工同意即可"},{"key":"B","text":"合法，只要有公告即可"},{"key":"C","text":"不合法，工資應至少每月定期發給二次"},{"key":"D","text":"視公司資金狀況決定"}],"answer":"C","explanation":"勞基法第23條（工資除特別約定或按月預付外，每月至少定期發給二次）","realFine":"2萬～100萬元（違反勞基法第23條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":4,"category":"勞動基準法","difficulty":"基礎","question":"公司發薪時提供工資各項目計算方式明細，下列何者正確？","options":[{"key":"A","text":"合法，符合工資明細提供義務"},{"key":"B","text":"不合法，薪資明細只能員工申請才給"},{"key":"C","text":"不合法，不能列出加班費"},{"key":"D","text":"視員工是否要求"}],"answer":"A","explanation":"勞基法第23條（工資給付應提供工資各項目計算方式明細）","realFine":"2萬～100萬元（未依法提供工資明細，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":5,"category":"勞動基準法","difficulty":"基礎","question":"雇主未置備勞工工資清冊，下列何者正確？","options":[{"key":"A","text":"合法，小公司可免"},{"key":"B","text":"不合法，雇主應置備工資清冊並保存五年"},{"key":"C","text":"合法，現金發薪可免"},{"key":"D","text":"視會計是否有紀錄"}],"answer":"B","explanation":"勞基法第23條（雇主應置備工資清冊並保存5年）","realFine":"2萬～100萬元（違反勞基法第23條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":6,"category":"勞動基準法","difficulty":"基礎","question":"公司扣留員工一部分薪資作為未來違約金，下列何者正確？","options":[{"key":"A","text":"合法，只要簽約即可"},{"key":"B","text":"合法，作為管理手段"},{"key":"C","text":"不合法，雇主不得預扣工資作為違約金或賠償費用"},{"key":"D","text":"視扣款金額是否合理"}],"answer":"C","explanation":"勞基法第26條（雇主不得預扣勞工工資作為違約金或賠償費用）","realFine":"9萬～45萬元（違反勞基法第26條，依勞基法第78條第2項）","penaltyText":"9萬","penalty":90000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":7,"category":"勞動基準法","difficulty":"基礎","question":"員工平日延長工作時間前2小時，加班費至少應如何計算？","options":[{"key":"A","text":"1倍"},{"key":"B","text":"1又1/3倍"},{"key":"C","text":"1又2/3倍"},{"key":"D","text":"2倍"}],"answer":"B","explanation":"勞基法第24條（延長工作時間在2小時以內者，按平日每小時工資額加給三分之一以上，即至少1又1/3倍）","realFine":"2萬～100萬元（違反勞基法第24條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":8,"category":"勞動基準法","difficulty":"基礎","question":"員工平日加班第3至第4小時，加班費至少應如何計算？","options":[{"key":"A","text":"1倍"},{"key":"B","text":"1又1/3倍"},{"key":"C","text":"1又2/3倍"},{"key":"D","text":"3倍"}],"answer":"C","explanation":"勞基法第24條（再延長工作時間在2小時以內者，按平日每小時工資額加給三分之二以上，即至少1又2/3倍）","realFine":"2萬～100萬元（違反勞基法第24條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":9,"category":"勞動基準法","difficulty":"基礎","question":"雇主使勞工於休息日工作2小時以內，工資至少應如何處理？","options":[{"key":"A","text":"照平日工資即可"},{"key":"B","text":"另再加給1又1/3以上"},{"key":"C","text":"只要補休即可不用給錢"},{"key":"D","text":"由公司自行訂定"}],"answer":"B","explanation":"勞基法第24條（休息日工作2小時以內，工資按平日每小時工資額另再加給1又1/3以上）","realFine":"2萬～100萬元（違反勞基法第24條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":10,"category":"勞動基準法","difficulty":"基礎","question":"勞工每7日中原則上應有幾日休息？","options":[{"key":"A","text":"1日即可"},{"key":"B","text":"2日，其中1日為例假、1日為休息日"},{"key":"C","text":"3日"},{"key":"D","text":"由公司排班決定"}],"answer":"B","explanation":"勞基法第36條（勞工每7日中應有2日休息，其中1日為例假、1日為休息日）","realFine":"2萬～100萬元（違反勞基法第36條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":11,"category":"勞動基準法","difficulty":"基礎","question":"員工繼續工作4小時，公司原則上至少應給多久休息？","options":[{"key":"A","text":"10分鐘"},{"key":"B","text":"20分鐘"},{"key":"C","text":"30分鐘"},{"key":"D","text":"60分鐘"}],"answer":"C","explanation":"勞基法第35條（勞工繼續工作4小時，至少應有30分鐘休息）","realFine":"2萬～100萬元（違反勞基法第35條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":12,"category":"勞動基準法","difficulty":"基礎","question":"員工工作滿6個月以上、未滿1年，依法應給特休幾日？","options":[{"key":"A","text":"0日"},{"key":"B","text":"3日"},{"key":"C","text":"7日"},{"key":"D","text":"10日"}],"answer":"B","explanation":"勞基法第38條（6個月以上1年未滿者，特別休假3日）","realFine":"2萬～100萬元（違反勞基法第38條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":13,"category":"勞動基準法","difficulty":"基礎","question":"員工工作滿1年以上、未滿2年，依法應給特休幾日？","options":[{"key":"A","text":"3日"},{"key":"B","text":"5日"},{"key":"C","text":"7日"},{"key":"D","text":"14日"}],"answer":"C","explanation":"勞基法第38條（1年以上2年未滿者，特別休假7日）","realFine":"2萬～100萬元（違反勞基法第38條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":14,"category":"勞動基準法","difficulty":"基礎","question":"公司於年度終結時，將未休完特休折算工資發給員工，下列何者正確？","options":[{"key":"A","text":"合法，符合未休特休折算工資規定"},{"key":"B","text":"不合法，特休一定作廢"},{"key":"C","text":"不合法，只能遞延不能發錢"},{"key":"D","text":"視主管核准"}],"answer":"A","explanation":"勞基法第38條（特休因年度終結或契約終止未休之日數，雇主應發給工資）","realFine":"2萬～100萬元（未依法折算特休工資，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":15,"category":"勞動基準法","difficulty":"基礎","question":"雇主以員工性別不同，對相同工作與效率給不同薪資，下列何者正確？","options":[{"key":"A","text":"合法，薪資屬公司自由"},{"key":"B","text":"不合法，不得因性別差別待遇"},{"key":"C","text":"合法，只要職稱不同即可"},{"key":"D","text":"視員工是否申訴"}],"answer":"B","explanation":"勞基法第25條（工作相同、效率相同者，應給付同等工資，不得因性別差別待遇）","realFine":"2萬～100萬元（違反勞基法第25條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":16,"category":"勞動基準法","difficulty":"基礎","question":"雇主使員工平日加班，正常工時加延長工時合計一日最多不得超過多久？","options":[{"key":"A","text":"10小時"},{"key":"B","text":"12小時"},{"key":"C","text":"14小時"},{"key":"D","text":"16小時"}],"answer":"B","explanation":"勞基法第32條（延長工時連同正常工時，一日不得超過12小時）","realFine":"2萬～100萬元（違反勞基法第32條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":17,"category":"勞動基準法","difficulty":"基礎","question":"一般情形下，雇主延長工時每月原則上不得超過多少小時？","options":[{"key":"A","text":"36小時"},{"key":"B","text":"46小時"},{"key":"C","text":"54小時"},{"key":"D","text":"72小時"}],"answer":"B","explanation":"勞基法第32條（延長工作時間一個月不得超過46小時；特定程序下可放寬至54小時且每3個月不得超過138小時）","realFine":"2萬～100萬元（違反勞基法第32條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":18,"category":"勞動基準法","difficulty":"基礎","question":"雇主應將勞工出勤紀錄保存多久？","options":[{"key":"A","text":"1年"},{"key":"B","text":"2年"},{"key":"C","text":"3年"},{"key":"D","text":"5年"}],"answer":"D","explanation":"勞基法第30條（雇主應置備勞工出勤紀錄，並保存5年）","realFine":"9萬～45萬元（違反勞基法第30條第5項，依勞基法第79條第2項）","penaltyText":"9萬","penalty":90000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":19,"category":"勞動基準法","difficulty":"基礎","question":"出勤紀錄應記載至何種程度？","options":[{"key":"A","text":"只需記載日期"},{"key":"B","text":"只需記載是否出勤"},{"key":"C","text":"應逐日記載至分鐘為止"},{"key":"D","text":"只需記載總工時"}],"answer":"C","explanation":"勞基法第30條（出勤紀錄應逐日記載勞工出勤情形至分鐘為止）","realFine":"9萬～45萬元（違反勞基法第30條第5項，依勞基法第79條第2項）","penaltyText":"9萬","penalty":90000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":20,"category":"勞動基準法","difficulty":"基礎","question":"僱用勞工30人以上之雇主，未訂立工作規則並報主管機關核備，下列何者正確？","options":[{"key":"A","text":"合法，小公司可免"},{"key":"B","text":"不合法，30人以上應訂工作規則並核備公開揭示"},{"key":"C","text":"合法，只要有口頭規定"},{"key":"D","text":"視行業別決定"}],"answer":"B","explanation":"勞基法第70條（僱用勞工人數30人以上者，應訂立工作規則，報請主管機關核備並公開揭示）","realFine":"2萬～30萬元（違反勞基法第70條，依勞基法第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":21,"category":"勞動基準法","difficulty":"情境","question":"物流旺季，公司經勞資會議同意後，安排員工本月加班52小時，且三個月合計未超過138小時，下列何者較正確？","options":[{"key":"A","text":"一定違法，加班不得超過46小時"},{"key":"B","text":"可能合法，但須符合勞基法第32條放寬程序與上限"},{"key":"C","text":"合法，不需任何程序"},{"key":"D","text":"視員工口頭同意即可"}],"answer":"B","explanation":"勞基法第32條（經工會或勞資會議同意，月延長工時可不超過54小時，且每3個月不得超過138小時；30人以上應備查）","realFine":"2萬～100萬元（違反勞基法第32條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":22,"category":"勞動基準法","difficulty":"情境","question":"公司安排員工本日正常工作8小時後再加班5小時，下列何者正確？","options":[{"key":"A","text":"合法，只要有加班費"},{"key":"B","text":"不合法，正常工時加延長工時一日不得超過12小時"},{"key":"C","text":"合法，員工自願即可"},{"key":"D","text":"合法，只要次日補休"}],"answer":"B","explanation":"勞基法第32條（延長工時連同正常工時，一日不得超過12小時）","realFine":"2萬～100萬元（違反勞基法第32條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":23,"category":"勞動基準法","difficulty":"情境","question":"員工平日加班3小時，公司前2小時以1又1/3倍、第3小時以1又2/3倍計算，下列何者正確？","options":[{"key":"A","text":"合法，符合平日延長工時加給標準"},{"key":"B","text":"不合法，第3小時應給2倍"},{"key":"C","text":"不合法，所有加班都只需補休"},{"key":"D","text":"視公司制度決定"}],"answer":"A","explanation":"勞基法第24條（前2小時加給三分之一以上；再延長2小時內加給三分之二以上）","realFine":"2萬～100萬元（未依勞基法第24條給付加班費，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":24,"category":"勞動基準法","difficulty":"情境","question":"員工休息日出勤4小時，公司按前2小時另再加給1又1/3、後2小時另再加給1又2/3，下列何者正確？","options":[{"key":"A","text":"合法，符合休息日出勤加給標準"},{"key":"B","text":"不合法，休息日一律給1倍即可"},{"key":"C","text":"不合法，休息日不能出勤"},{"key":"D","text":"視主管是否核准"}],"answer":"A","explanation":"勞基法第24條（休息日工作2小時內另再加給1又1/3；工作2小時後續工作另再加給1又2/3）","realFine":"2萬～100萬元（違反勞基法第24條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":25,"category":"勞動基準法","difficulty":"情境","question":"公司安排員工連續工作7天，表示第8天會補休，下列何者正確？","options":[{"key":"A","text":"合法，之後有補休即可"},{"key":"B","text":"不合法，原則上每7日中應有例假與休息日"},{"key":"C","text":"合法，只要有給加班費"},{"key":"D","text":"視員工是否願意"}],"answer":"B","explanation":"勞基法第36條（勞工每7日中應有2日休息，其中1日例假、1日休息日）","realFine":"2萬～100萬元（違反勞基法第36條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":26,"category":"勞動基準法","difficulty":"情境","question":"公司因天災、事變或突發事件，停止員工休假並要求出勤，事後加倍給薪且補假，並於24小時內核備，下列何者正確？","options":[{"key":"A","text":"合法，符合特殊停止假期要件"},{"key":"B","text":"不合法，任何休假日都不能停止"},{"key":"C","text":"合法，但不用補假"},{"key":"D","text":"視主管機關是否事前核准"}],"answer":"A","explanation":"勞基法第40條（因天災、事變或突發事件得停止假期，但工資加倍、事後補假，並於24小時內報請核備）","realFine":"2萬～100萬元（違反勞基法第40條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":27,"category":"勞動基準法","difficulty":"情境","question":"公司因普通趕貨，要求員工國定假日出勤但只給平日薪資，下列何者正確？","options":[{"key":"A","text":"合法，只要有排班"},{"key":"B","text":"不合法，休假日工作應依法加倍給付工資"},{"key":"C","text":"合法，國定假日可自行調整不給錢"},{"key":"D","text":"視公司公告"}],"answer":"B","explanation":"勞基法第39條（休假日工資照給；經勞工同意於休假日工作者，工資應加倍發給）","realFine":"2萬～100萬元（違反勞基法第39條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":28,"category":"勞動基準法","difficulty":"情境","question":"員工工作滿一年，仍未使用的特休，公司於年度終結發給未休工資，下列何者正確？","options":[{"key":"A","text":"合法，符合未休特休折算規定"},{"key":"B","text":"不合法，特休不能折現"},{"key":"C","text":"不合法，應全部作廢"},{"key":"D","text":"視員工是否申請"}],"answer":"A","explanation":"勞基法第38條（特休因年度終結或契約終止未休之日數，雇主應發給工資）","realFine":"2萬～100萬元（未依法發給未休特休工資，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":29,"category":"勞動基準法","difficulty":"情境","question":"員工打卡下班後，主管要求留下整理貨物30分鐘，公司未計入工時，下列何者正確？","options":[{"key":"A","text":"合法，打卡後就不是工時"},{"key":"B","text":"不合法，受雇主指揮實際提供勞務應計入工時"},{"key":"C","text":"合法，30分鐘以內不算"},{"key":"D","text":"視員工是否自願"}],"answer":"B","explanation":"勞基法第24條、第30條（實際延長工作時間應計入工時並依法給付工資）","realFine":"2萬～100萬元（違反勞基法第24條或第30條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":30,"category":"勞動基準法","difficulty":"情境","question":"公司讓員工連續工作4小時後休息30分鐘，下列何者正確？","options":[{"key":"A","text":"合法，符合最低休息時間"},{"key":"B","text":"不合法，至少要休息1小時"},{"key":"C","text":"不合法，必須每2小時休息一次"},{"key":"D","text":"視產線忙碌程度"}],"answer":"A","explanation":"勞基法第35條（繼續工作4小時，至少應有30分鐘休息）","realFine":"2萬～100萬元（違反勞基法第35條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":31,"category":"勞動基準法","difficulty":"情境","question":"公司使用手機打卡系統，記錄員工每日上下班時間至分鐘並保存5年，下列何者正確？","options":[{"key":"A","text":"合法，符合出勤紀錄保存與記載要求"},{"key":"B","text":"不合法，必須使用紙本打卡卡"},{"key":"C","text":"不合法，手機打卡不能作出勤紀錄"},{"key":"D","text":"視勞工是否同意"}],"answer":"A","explanation":"勞基法第30條（雇主應置備出勤紀錄，逐日記載至分鐘並保存5年）","realFine":"9萬～45萬元（違反勞基法第30條第5項，依勞基法第79條第2項）","penaltyText":"9萬","penalty":90000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":32,"category":"勞動基準法","difficulty":"情境","question":"員工向公司申請自己的出勤紀錄影本，公司拒絕提供，下列何者正確？","options":[{"key":"A","text":"合法，公司資料不得外流"},{"key":"B","text":"不合法，勞工申請出勤紀錄副本或影本時不得拒絕"},{"key":"C","text":"合法，只能給主管看"},{"key":"D","text":"視公司內規"}],"answer":"B","explanation":"勞基法第30條（勞工申請出勤紀錄副本或影本時，雇主不得拒絕）","realFine":"2萬～100萬元（違反勞基法第30條第6項，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":33,"category":"勞動基準法","difficulty":"情境","question":"公司因員工遲到，直接從薪資扣除『管理罰款』1,000元，下列何者正確？","options":[{"key":"A","text":"合法，遲到就可罰錢"},{"key":"B","text":"不合法，不得任意扣薪或預扣賠償費用"},{"key":"C","text":"合法，只要工作規則有寫"},{"key":"D","text":"視主管裁量"}],"answer":"B","explanation":"勞基法第22條、第26條（工資應全額給付；雇主不得預扣工資作為違約金或賠償費用）","realFine":"2萬～100萬元或9萬～45萬元（違反第22條依第79條；違反第26條依第78條）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":34,"category":"勞動基準法","difficulty":"情境","question":"公司以法定通用貨幣匯款發薪，並提供薪資明細，下列何者正確？","options":[{"key":"A","text":"合法，符合工資給付方式與明細要求"},{"key":"B","text":"不合法，薪資只能現金給付"},{"key":"C","text":"不合法，薪資不能匯款"},{"key":"D","text":"視員工職級"}],"answer":"A","explanation":"勞基法第22條、第23條（工資給付應依法定通用貨幣，並提供工資各項目計算方式明細）","realFine":"2萬～100萬元（違反勞基法第22條或第23條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":35,"category":"勞動基準法","difficulty":"情境","question":"公司資遣工作滿2年的員工，已依法預告並於終止後30日內給付資遣費，下列何者正確？","options":[{"key":"A","text":"合法，符合預告與資遣費給付期限"},{"key":"B","text":"不合法，資遣費一定要當日給"},{"key":"C","text":"不合法，資遣不需預告"},{"key":"D","text":"視員工是否簽同意書"}],"answer":"A","explanation":"勞基法第16條、第17條（依法終止契約須依年資預告；資遣費應於終止勞動契約30日內發給）","realFine":"30萬～150萬元（未依第17條給付資遣費，依勞基法第78條第1項）；違反第16條為2萬～30萬元（依第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":36,"category":"勞動基準法","difficulty":"情境","question":"員工工作滿3年，公司依第11條資遣但未提前30日預告，也未給預告期間工資，下列何者正確？","options":[{"key":"A","text":"合法，資遣不需預告"},{"key":"B","text":"不合法，應依法預告或給付預告期間工資"},{"key":"C","text":"合法，只要有資遣費"},{"key":"D","text":"視員工是否找得到工作"}],"answer":"B","explanation":"勞基法第16條（工作3年以上者，應於30日前預告；未預告應給付預告期間工資）","realFine":"2萬～30萬元（違反勞基法第16條，依勞基法第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":37,"category":"勞動基準法","difficulty":"情境","question":"員工離職時請求服務證明書，公司表示『離職不愉快所以不給』，下列何者正確？","options":[{"key":"A","text":"合法，公司可拒絕"},{"key":"B","text":"不合法，勞工請求時不得拒絕發給服務證明書"},{"key":"C","text":"合法，只能給表現良好者"},{"key":"D","text":"視主管心情"}],"answer":"B","explanation":"勞基法第19條（勞動契約終止時，勞工請求發給服務證明書，雇主不得拒絕）","realFine":"2萬～30萬元（違反勞基法第19條，依勞基法第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":38,"category":"勞動基準法","difficulty":"情境","question":"公司因員工提出勞基法申訴，將其調到較差班別並減少收入，下列何者正確？","options":[{"key":"A","text":"合法，屬公司調度權"},{"key":"B","text":"不合法，不得因申訴而為不利處分"},{"key":"C","text":"合法，只要不是解僱"},{"key":"D","text":"視員工是否有證據"}],"answer":"B","explanation":"勞基法第74條（勞工申訴後，雇主不得解僱、降調、減薪或為其他不利處分）","realFine":"2萬～30萬元（違反勞基法第74條第2項，依勞基法第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":41,"category":"勞動基準法","difficulty":"陷阱","question":"公司規定所有加班一律換補休，員工須簽署同意書且不得選擇領加班費，下列何者正確？","options":[{"key":"A","text":"合法，只要有同意書"},{"key":"B","text":"合法，公司制度優先"},{"key":"C","text":"不合法，補休應依勞工意願選擇且經雇主同意，不得強制排除加班費"},{"key":"D","text":"視主管是否核准"}],"answer":"C","explanation":"勞基法第32-1條（延長工時或休息日工作後，依勞工意願選擇補休並經雇主同意；補休期限屆滿或契約終止未補休，應依法發給工資）","realFine":"2萬～100萬元（未依法給付加班費依違反勞基法第24條論處，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":42,"category":"勞動基準法","difficulty":"陷阱","question":"公司說『試用期未滿3個月，所以不適任可以當天叫員工走，不用預告也不用資遣費』，下列何者正確？","options":[{"key":"A","text":"合法，試用期本來就可任意解僱"},{"key":"B","text":"不合法，仍須符合勞基法終止契約事由與相關給付義務"},{"key":"C","text":"合法，只要主管覺得不適任"},{"key":"D","text":"視公司錄取通知書"}],"answer":"B","explanation":"勞基法第11條、第16條、第17條（雇主資遣仍須具備法定事由、依法預告並給付資遣費；勞基法無任意解僱之試用期例外）","realFine":"30萬～150萬元（未依第17條給付資遣費依第78條第1項；預告違反第16條為2萬～30萬元依第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":43,"category":"勞動基準法","difficulty":"陷阱","question":"員工自願留下完成主管交辦工作，但公司主張『自願留下』所以不算加班，下列何者正確？","options":[{"key":"A","text":"合法，自願就不用算工時"},{"key":"B","text":"不合法，只要是在雇主指揮監督下提供勞務，仍可能屬工時"},{"key":"C","text":"合法，沒有加班申請單就不算"},{"key":"D","text":"視同仁是否打卡"}],"answer":"B","explanation":"勞基法第24條、第30條（延長工作時間應給付工資；工作時間以實際受指揮監督提供勞務認定）","realFine":"2萬～100萬元（違反勞基法第24條或第30條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":44,"category":"勞動基準法","difficulty":"陷阱","question":"公司要求員工簽署『自願放棄加班費』，員工已簽名，下列何者正確？","options":[{"key":"A","text":"合法，簽名即有效"},{"key":"B","text":"不合法，加班費屬強制保障，不得以同意書排除"},{"key":"C","text":"合法，只要雙方合意"},{"key":"D","text":"視公司規章"}],"answer":"B","explanation":"勞基法第24條（延長工作時間應依法給付加班費，強制規定不得約定排除）","realFine":"2萬～100萬元（違反勞基法第24條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":45,"category":"勞動基準法","difficulty":"陷阱","question":"員工到職未滿6個月，公司規定沒有特休，下列何者正確？","options":[{"key":"A","text":"合法，未滿6個月尚未取得勞基法第38條特休"},{"key":"B","text":"不合法，到職第一天即有特休"},{"key":"C","text":"不合法，試用期也一定有7天特休"},{"key":"D","text":"視主管決定"}],"answer":"A","explanation":"勞基法第38條（特休自繼續工作滿6個月以上起依年資給予；6個月以上未滿1年為3日）","realFine":"2萬～100萬元（符合資格後未依法給特休，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":46,"category":"勞動基準法","difficulty":"陷阱","question":"公司規定員工特休日期一律由公司排定，員工不得自行安排，下列何者正確？","options":[{"key":"A","text":"合法，公司最了解營運需求"},{"key":"B","text":"不合法，特休期日原則上由勞工排定，但可基於急迫營運需求或個人因素協商調整"},{"key":"C","text":"合法，只要年底前休完即可"},{"key":"D","text":"視部門主管排班"}],"answer":"B","explanation":"勞基法第38條（特別休假期日由勞工排定；但雇主基於企業經營急迫需求或勞工個人因素，得與他方協商調整）","realFine":"2萬～100萬元（違反勞基法第38條，依勞基法第79條第1項第1款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":47,"category":"勞動基準法","difficulty":"陷阱","question":"員工請病假，公司依法依勞工請假規則處理；但公司表示病假期間可完全不給薪，下列何者正確？","options":[{"key":"A","text":"合法，病假一律無薪"},{"key":"B","text":"不合法，普通傷病假一年內未超過30日部分，工資折半發給"},{"key":"C","text":"合法，只要工作規則有寫"},{"key":"D","text":"視員工年資"}],"answer":"B","explanation":"勞基法第43條授權之勞工請假規則（普通傷病假一年內未超過30日部分，工資折半發給）","realFine":"2萬～100萬元（違反中央主管機關依勞基法第43條所定假期或工資給付最低標準，依勞基法第79條第1項第3款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":48,"category":"勞動基準法","difficulty":"陷阱","question":"員工一年事假已請滿14日，公司仍須無限制准假，下列何者正確？","options":[{"key":"A","text":"正確，事假沒有上限"},{"key":"B","text":"錯誤，事假全年合計不得超過14日"},{"key":"C","text":"正確，只要員工有理由"},{"key":"D","text":"視主管是否同意"}],"answer":"B","explanation":"勞基法第43條授權之勞工請假規則（事假全年合計不得超過14日）","realFine":"2萬～100萬元（違反中央主管機關依勞基法第43條所定假期或工資給付最低標準，依勞基法第79條第1項第3款）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":49,"category":"勞動基準法","difficulty":"陷阱","question":"公司僱用假日工讀生，以現金當日結清，所以不用置備出勤紀錄與工資清冊，下列何者正確？","options":[{"key":"A","text":"合法，短期工讀可免"},{"key":"B","text":"不合法，雇主仍應依法置備出勤紀錄與工資清冊"},{"key":"C","text":"合法，只要有LINE對話紀錄"},{"key":"D","text":"視工讀生人數"}],"answer":"B","explanation":"勞基法第23條、第30條（雇主應置備工資清冊及出勤紀錄；出勤紀錄應保存5年）","realFine":"2萬～100萬元或9萬～45萬元（工資清冊違反第23條依第79條第1項；出勤紀錄保存違反第30條第5項依第79條第2項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"},{"id":50,"category":"勞動基準法","difficulty":"陷阱","question":"公司因員工申訴勞基法問題，將其調離原職並減薪，但主張『不是解僱所以合法』，下列何者正確？","options":[{"key":"A","text":"合法，只要沒有解僱"},{"key":"B","text":"不合法，降調、減薪或其他不利處分也受禁止"},{"key":"C","text":"合法，申訴後公司可調整職務"},{"key":"D","text":"視員工是否造成公司困擾"}],"answer":"B","explanation":"勞基法第74條（雇主不得因勞工申訴而予以解僱、降調、減薪或其他不利處分）","realFine":"2萬～30萬元（違反勞基法第74條第2項，依勞基法第79條第3項）","penaltyText":"2萬","penalty":20000,"source":"https://laws.mol.gov.tw/FLAW/FLAWDAT0201.aspx?id=FL014930"}];
+const CATEGORIES = [
+  { name:"勞動基準法", icon:"⏱️", tint:"#d9ecff", desc:"工時、加班、薪資、特休、資遣" },
+  { name:"就業服務法", icon:"🧾", tint:"#e4f7dc", desc:"招募廣告、薪資揭露、就業歧視" },
+  { name:"勞工保險條例", icon:"🛡️", tint:"#eee2ff", desc:"加保、退保、投保薪資、給付" },
+  { name:"職業安全衛生法", icon:"🏗️", tint:"#ffe6bb", desc:"職災、安全防護、教育訓練" },
+  { name:"性別平等工作法", icon:"🌈", tint:"#ffdde9", desc:"性騷擾、育嬰留停、家庭照顧假" }
+];
+const INITIAL_CASH = 500000;
+const CORRECT_REWARD = 30000;
+const MAX_ROUNDS = 15;
+function totalTurns() { return state.teams.length * state.maxRounds; }
+const TIMER_SECONDS = 20;
+let timerHandle = null;
+let toastHandle = null;
+
+let state = makeFreshState();
+
+function makeFreshState(names=["第一隊","第二隊","第三隊"], quizMode="random") {
+  return {
+    started:false,
+    quizMode,
+    currentTeamIndex:0,
+    maxRounds:MAX_ROUNDS,
+    teams:names.map(name => ({ name, cash:INITIAL_CASH, rounds:0, eliminateCards:3 })),
+    usedIds:{},
+    activeQuestion:null,
+    answered:false,
+    eliminated:[],
+    history:[],
+    secondsLeft:TIMER_SECONDS
+  };
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function resetSetup() {
+  document.getElementById("teamName0").value = "第一隊";
+  document.getElementById("teamName1").value = "第二隊";
+  document.getElementById("teamName2").value = "第三隊";
+  document.querySelector('input[name="teamCount"][value="3"]').checked = true;
+  document.querySelector('input[name="quizMode"][value="random"]').checked = true;
+  updateTeamInputs();
+  showToast("遊戲設定已重設");
+}
+
+function getSelectedTeamCount() {
+  return Number(document.querySelector('input[name="teamCount"]:checked')?.value || 3);
+}
+
+function getSelectedQuizMode() {
+  return document.querySelector('input[name="quizMode"]:checked')?.value || "random";
+}
+
+function updateTeamInputs() {
+  const count = getSelectedTeamCount();
+  for (let i=0; i<3; i++) {
+    const wrap = document.getElementById(`teamInputWrap${i}`);
+    if (wrap) wrap.classList.toggle("hiddenTeam", i >= count);
+  }
+}
+
+function startGame() {
+  const count = getSelectedTeamCount();
+  const names = Array.from({length:count}, (_, i) => document.getElementById(`teamName${i}`).value.trim() || `第${i+1}隊`);
+  const mode = getSelectedQuizMode();
+  state = makeFreshState(names, mode);
+  state.started = true;
+  updateGameUI();
+  saveState();
+  showScreen("gameScreen");
+}
+
+function loadSavedGame() {
+  try {
+    const raw = localStorage.getItem("conbiz_labor_mobile_v1");
+    if (!raw) {
+      showToast("目前沒有上一場進度");
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.teams || !Array.isArray(parsed.teams)) throw new Error("invalid");
+    state = parsed;
+    state.activeQuestion = null;
+    state.answered = false;
+    state.eliminated = [];
+    state.secondsLeft = TIMER_SECONDS;
+    renderCategories();
+    updateGameUI();
+    showScreen("gameScreen");
+    showToast("已載入上一場進度");
+  } catch(e) {
+    showToast("進度資料異常，無法載入");
+  }
+}
+
+function saveState() {
+  const safe = { ...state, activeQuestion:null, answered:false, eliminated:[], secondsLeft:TIMER_SECONDS };
+  localStorage.setItem("conbiz_labor_mobile_v1", JSON.stringify(safe));
+}
+
+function confirmRestart() {
+  document.getElementById("restartModal").classList.add("active");
+}
+
+function closeRestartModal() {
+  document.getElementById("restartModal").classList.remove("active");
+}
+
+function performRestart() {
+  localStorage.removeItem("conbiz_labor_mobile_v1");
+  stopTimer();
+  closeQuestionModal();
+  document.getElementById("endModal").classList.remove("active");
+  closeRestartModal();
+  state = makeFreshState();
+  resetSetup();
+  showScreen("entryScreen");
+}
+
+function getCurrentTeam() {
+  return state.teams[state.currentTeamIndex];
+}
+
+function completedTurns() {
+  return state.teams.reduce((sum, t) => sum + t.rounds, 0);
+}
+
+function allDone() {
+  return state.teams.every(t => t.rounds >= state.maxRounds);
+}
+
+function advanceToNextAvailableTeam() {
+  if (allDone()) return;
+  let idx = state.currentTeamIndex;
+  for (let i=0; i<state.teams.length; i++) {
+    idx = (idx + 1) % state.teams.length;
+    if (state.teams[idx].rounds < state.maxRounds) {
+      state.currentTeamIndex = idx;
+      return;
+    }
+  }
+}
+
+function renderCategories() {
+  const grid = document.getElementById("categoryGrid");
+  grid.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const total = QUESTIONS.filter(q => q.category === cat.name).length;
+    const used = (state.usedIds[cat.name] || []).length;
+    const left = Math.max(total - used, 0);
+    const btn = document.createElement("button");
+    btn.className = "categoryCard";
+    btn.style.setProperty("--tint", cat.tint);
+    btn.onclick = () => openQuestion(cat.name);
+    btn.innerHTML = `
+      <div class="catIcon">${cat.icon}</div>
+      <div>
+        <div class="catTitle">${cat.name}</div>
+        <div class="catMeta">${cat.desc}｜剩餘 ${left} 題</div>
+      </div>
+      <div class="catArrow">抽</div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+function updateGameUI() {
+  const team = getCurrentTeam();
+  const roundNow = Math.min(team.rounds + 1, state.maxRounds);
+  const isRandom = state.quizMode === "random";
+  document.getElementById("currentTeamText").textContent = team.name;
+  document.getElementById("roundText").textContent = `${roundNow}/${state.maxRounds}`;
+  document.getElementById("cardText").textContent = `${team.eliminateCards}張`;
+  document.getElementById("progressText").textContent = `總進度 ${completedTurns()}/${totalTurns()}`;
+  document.getElementById("pickerTitle").textContent = isRandom ? "系統隨機抽題" : "選擇分類抽題";
+  document.getElementById("randomDrawPanel").classList.toggle("active", isRandom);
+  document.getElementById("categoryGrid").style.display = isRandom ? "none" : "grid";
+  document.getElementById("teamDock").style.setProperty("--team-count", state.teams.length);
+  renderTeamDock();
+  renderCategories();
+}
+function renderTeamDock() {
+  const dock = document.getElementById("teamDock");
+  dock.innerHTML = "";
+  state.teams.forEach((team, idx) => {
+    const card = document.createElement("div");
+    card.className = "teamCard" + (idx === state.currentTeamIndex ? " active" : "");
+    card.innerHTML = `
+      <div class="teamName">${escapeHtml(team.name)}</div>
+      <div class="teamMoney">${fmtMoney(team.cash)}</div>
+      <div class="teamSub">回合 ${team.rounds}/${state.maxRounds}<br>刪去法 ${team.eliminateCards} 張</div>
+    `;
+    dock.appendChild(card);
+  });
+}
+
+function openRandomQuestion() {
+  const available = CATEGORIES.map(c => c.name).filter(category => {
+    const total = QUESTIONS.filter(q => q.category === category).length;
+    const used = (state.usedIds[category] || []).length;
+    return total > 0 && used < total;
+  });
+  const pool = available.length ? available : CATEGORIES.map(c => c.name);
+  const category = pool[Math.floor(Math.random() * pool.length)];
+  openQuestion(category);
+}
+
+function openQuestion(category) {
+  if (allDone()) {
+    showEnd();
+    return;
+  }
+  const team = getCurrentTeam();
+  if (team.rounds >= state.maxRounds) {
+    advanceToNextAvailableTeam();
+    updateGameUI();
+    return;
+  }
+
+  const used = new Set(state.usedIds[category] || []);
+  let pool = QUESTIONS.filter(q => q.category === category && !used.has(q.id));
+  if (pool.length === 0) {
+    state.usedIds[category] = [];
+    pool = QUESTIONS.filter(q => q.category === category);
+    showToast(`${category} 題庫已抽完，已重新洗牌`);
+  }
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  state.activeQuestion = q;
+  state.answered = false;
+  state.eliminated = [];
+  state.secondsLeft = TIMER_SECONDS;
+
+  document.getElementById("qCategory").textContent = q.category;
+  document.getElementById("qDifficulty").textContent = q.difficulty || "一般";
+  document.getElementById("qPenalty").textContent = `答錯 -${fmtMoneyPlain(q.penalty)}`;
+  document.getElementById("qForTeam").textContent = `目前作答：${team.name}`;
+  document.getElementById("questionText").textContent = q.question;
+  document.getElementById("resultBox").classList.remove("active");
+  document.getElementById("nextBtn").classList.remove("active");
+  document.getElementById("eliminateBtn").disabled = team.eliminateCards <= 0;
+  document.getElementById("eliminateBtn").textContent = team.eliminateCards > 0 ? `使用刪去法（剩 ${team.eliminateCards} 張）` : "刪去法已用完";
+  renderOptions();
+  document.getElementById("questionModal").classList.add("active");
+  startTimer();
+}
+
+function renderOptions(selectedKey=null) {
+  const q = state.activeQuestion;
+  const list = document.getElementById("optionList");
+  list.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "optionBtn";
+    if (state.eliminated.includes(opt.key)) btn.classList.add("eliminated");
+    if (state.answered && opt.key === q.answer) btn.classList.add("correct");
+    if (state.answered && selectedKey === opt.key && selectedKey !== q.answer) btn.classList.add("wrong");
+    btn.disabled = state.answered || state.eliminated.includes(opt.key);
+    btn.onclick = () => answerQuestion(opt.key);
+    btn.innerHTML = `<span class="letter">${opt.key}</span>${escapeHtml(opt.text)}`;
+    list.appendChild(btn);
+  });
+}
+
+function useEliminate() {
+  const q = state.activeQuestion;
+  const team = getCurrentTeam();
+  if (!q || state.answered) return;
+  if (team.eliminateCards <= 0) {
+    showToast("這隊的刪去法已用完");
+    return;
+  }
+  if (state.eliminated.length > 0) {
+    showToast("本題已使用過刪去法");
+    return;
+  }
+  const wrong = q.options.map(o => o.key).filter(k => k !== q.answer);
+  shuffle(wrong);
+  state.eliminated = wrong.slice(0, 2);
+  team.eliminateCards -= 1;
+  document.getElementById("eliminateBtn").disabled = true;
+  document.getElementById("eliminateBtn").textContent = "本題已刪除兩個錯誤選項";
+  renderOptions();
+  updateGameUI();
+  saveState();
+}
+
+function giveUpQuestion() {
+  if (!state.activeQuestion || state.answered) return;
+  settleAnswer(false, "TIMEOUT", true);
+}
+
+function answerQuestion(key) {
+  if (!state.activeQuestion || state.answered) return;
+  const correct = key === state.activeQuestion.answer;
+  settleAnswer(correct, key, false);
+}
+
+function settleAnswer(isCorrect, chosenKey, forcedWrong=false) {
+  stopTimer();
+  state.answered = true;
+  const q = state.activeQuestion;
+  const team = getCurrentTeam();
+  const delta = isCorrect ? CORRECT_REWARD : -q.penalty;
+  team.cash += delta;
+  team.rounds += 1;
+  if (!state.usedIds[q.category]) state.usedIds[q.category] = [];
+  if (!state.usedIds[q.category].includes(q.id)) state.usedIds[q.category].push(q.id);
+  state.history.push({
+    at:new Date().toISOString(),
+    team:team.name,
+    category:q.category,
+    qid:q.id,
+    chosen:chosenKey,
+    correct:q.answer,
+    result:isCorrect ? "correct" : "wrong",
+    delta
+  });
+
+  const resultBox = document.getElementById("resultBox");
+  const resultTitle = document.getElementById("resultTitle");
+  resultBox.classList.add("active");
+  resultTitle.className = "resultTitle " + (isCorrect ? "good" : "bad");
+  resultTitle.textContent = isCorrect ? `答對！${fmtMoney(delta)}` : (forcedWrong || chosenKey === "TIMEOUT" ? `判定答錯 ${fmtMoney(delta)}` : `答錯 ${fmtMoney(delta)}`);
+  document.getElementById("answerLine").innerHTML = `正確答案：<b>${q.answer}</b>　${escapeHtml(getOptionText(q, q.answer))}`;
+  document.getElementById("fineLine").textContent = isCorrect ? "本題獎勵：+$30,000" : `本題遊戲懲罰：-${fmtMoneyPlain(q.penalty)}（${q.penaltyText || "依題庫設定"}）`;
+  document.getElementById("explanation").innerHTML = `
+    <b>答案解釋：</b>${escapeHtml(q.explanation || "題庫未提供說明")}<br>
+    <b>實務罰款：</b>${escapeHtml(q.realFine || "題庫未提供")}
+  `;
+  document.getElementById("eliminateBtn").disabled = true;
+    document.getElementById("nextBtn").classList.add("active");
+  renderOptions(chosenKey);
+  updateGameUI();
+  saveState();
+
+  if (allDone()) {
+    document.getElementById("nextBtn").textContent = "查看最終排名";
+  } else {
+    document.getElementById("nextBtn").textContent = "下一隊";
+  }
+}
+
+function nextTurn() {
+  closeQuestionModal();
+  if (allDone()) {
+    showEnd();
+    return;
+  }
+  advanceToNextAvailableTeam();
+  updateGameUI();
+}
+
+function closeQuestionModal() {
+  document.getElementById("questionModal").classList.remove("active");
+  stopTimer();
+  state.activeQuestion = null;
+  state.answered = false;
+  state.eliminated = [];
+  state.secondsLeft = TIMER_SECONDS;
+}
+
+function startTimer() {
+  stopTimer();
+  updateTimerDisplay();
+  timerHandle = setInterval(() => {
+    state.secondsLeft -= 1;
+    updateTimerDisplay();
+    if (state.secondsLeft <= 0) {
+      settleAnswer(false, "TIMEOUT", true);
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+}
+
+function updateTimerDisplay() {
+  const timer = document.getElementById("timer");
+  timer.textContent = Math.max(state.secondsLeft, 0);
+  timer.classList.toggle("warning", state.secondsLeft <= 5);
+}
+
+function showEnd() {
+  stopTimer();
+  const list = document.getElementById("rankList");
+  const ranks = [...state.teams].sort((a,b) => b.cash - a.cash);
+  list.innerHTML = ranks.map((t, i) => {
+    const medal = i === 0 ? "🏆" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i+1}`;
+    return `
+      <div class="rankRow">
+        <div class="rankName">${medal} ${escapeHtml(t.name)}</div>
+        <div class="rankMoney">${fmtMoney(t.cash)}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("endModal").classList.add("active");
+}
+
+function toShortCategoryName(category) {
+  return ({
+    "勞動基準法":"勞基法",
+    "就業服務法":"就服法",
+    "勞工保險條例":"勞工保險條例",
+    "職業安全衛生法":"職安生法",
+    "性別平等工作法":"性平工作法"
+  })[category] || category;
+}
+
+function getOptionText(q, key) {
+  return (q.options.find(o => o.key === key) || { text:"" }).text;
+}
+
+function fmtMoney(n) {
+  const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+  return sign + "$" + Math.abs(Math.round(n)).toLocaleString("zh-TW");
+}
+
+function fmtMoneyPlain(n) {
+  return "$" + Math.abs(Math.round(n)).toLocaleString("zh-TW");
+}
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[m]));
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastHandle);
+  toastHandle = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopTimer();
+  else if (state.activeQuestion && !state.answered) startTimer();
+});
+
+renderCategories();
+updateGameUI();
+updateTeamInputs();
+</script>
+</body>
+</html>
